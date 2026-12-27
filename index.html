@@ -1,1420 +1,220 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dhoop | Hand Coded Websites Bournemouth &amp; Technical SEO</title>
-    <meta name="description" content="Hand coded websites Bournemouth. Ultra-fast, zero-bloat bespoke web design, Google indexing, local SEO, hosting, and ongoing care for ambitious businesses.">
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap" media="print" onload="this.media='all'">
-    <noscript>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
-    </noscript>
-
-    <style>
-        :root {
-            --black: #0A0A0A;
-            --surface-dark: #121212;
-            --white: #FFFFFF;
-            --surface-light: #F8F8F8;
-            --grey-dark: #222222;
-            --grey-light: #9A9A9A;
-            --green: #00F5A0;
-        }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            border-radius: 0 !important;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-        html, body {
-            scroll-behavior: smooth;
-            overflow-x: hidden;
-            max-width: 100%;
-            width: 100%;
-            background-color: var(--black);
-        }
-        body {
-            color: var(--white);
-            line-height: 1.8;
-            padding-top: 74px;
-            /* Leave room at the bottom for the fixed footer reveal */
-            margin-bottom: 380px; 
-        }
-
-        /* Vertical Sticky Ticker with smooth fade out */
-        .sticky-clock {
-            position: fixed;
-            right: 10px;
-            bottom: 16px;
-            z-index: 99;
-            writing-mode: vertical-rl;
-            transform: rotate(180deg);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.65rem;
-            font-weight: 300;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: #FFFFFF;
-            mix-blend-mode: difference;
-            pointer-events: none;
-            font-variant-numeric: tabular-nums;
-            user-select: none;
-            white-space: nowrap;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
-            opacity: 1;
-            visibility: visible;
-        }
-        .sticky-clock.hidden {
-            opacity: 0;
-            visibility: hidden;
-        }
-        @media (min-width: 768px) {
-            .sticky-clock {
-                right: 28px;
-                bottom: 36px;
-                font-size: 0.76rem;
-                letter-spacing: 2.5px;
-            }
-        }
-
-        /* Film Grain Noise Texture */
-        .noise-bg {
-            position: relative;
-        }
-        .noise-bg::before {
-            content: "";
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
-            pointer-events: none;
-            z-index: 1;
-        }
-        .noise-bg > * {
-            position: relative;
-            z-index: 2;
-        }
-
-        /* Top Bar & Unified Logos */
-        .top-bar {
-            background-color: var(--green);
-            color: var(--black);
-            padding: 20px 24px;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 107;
-        }
-        .top-bar-inner {
-            max-width: 1350px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .logo {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-weight: 800;
-            font-size: 1.4rem;
-            letter-spacing: -0.03em;
-            color: var(--black);
-            text-decoration: none;
-            display: inline-flex;
-            align-items: baseline;
-        }
-        .logo .dot {
-            display: inline-block;
-            width: 0.32em;
-            height: 0.32em;
-            background-color: var(--white);
-            border-radius: 50% !important;
-            margin-left: 0.02em;
-            vertical-align: baseline;
-        }
-
-        /* Desktop Nav */
-        .nav-desktop {
-            display: none;
-            gap: 40px;
-            align-items: center;
-        }
-        .nav-desktop a {
-            font-size: 0.82rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            text-decoration: none;
-            color: var(--black);
-            transition: opacity 0.2s;
-        }
-        .nav-desktop a:hover {
-            opacity: 0.6;
-        }
-
-        /* Mobile Hamburger */
-        .nav-toggle {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            width: 30px;
-            height: 22px;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            z-index: 106;
-            padding: 0;
-        }
-        .nav-toggle span {
-            display: block;
-            width: 100%;
-            height: 3px;
-            background-color: var(--black);
-            transition: all 0.3s ease;
-        }
-
-        /* Full-Screen Mobile Overlay Menu */
-        .mobile-menu-overlay {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100dvh;
-            background-color: var(--green);
-            z-index: 105;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 100px 24px 30px 24px;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
-            overflow: hidden;
-        }
-        .mobile-menu-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-        .mobile-menu-links {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-            max-width: 1100px;
-            margin: auto 0;
-            width: 100%;
-        }
-        .mobile-menu-links li a {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 2.2rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: -1.5px;
-            color: var(--black);
-            text-decoration: none;
-            display: inline-block;
-            transition: transform 0.2s;
-        }
-        .mobile-menu-links li a:hover {
-            transform: translateX(10px);
-        }
-        .mobile-menu-footer {
-            width: 100%;
-            max-width: 1100px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: var(--black);
-            padding-top: 16px;
-            flex-shrink: 0;
-            gap: 12px;
-        }
-
-        .nav-toggle.active span:nth-child(1) {
-            transform: translateY(9.5px) rotate(45deg);
-        }
-        .nav-toggle.active span:nth-child(2) {
-            opacity: 0;
-        }
-        .nav-toggle.active span:nth-child(3) {
-            transform: translateY(-9.5px) rotate(-45deg);
-        }
-
-        /* Containers */
-        .container-dark {
-            background-color: var(--black);
-            color: var(--white);
-            padding: 100px 24px;
-            position: relative;
-            z-index: 2;
-        }
-        .container-light {
-            background-color: var(--white);
-            color: var(--black);
-            padding: 100px 24px;
-            position: relative;
-            z-index: 2;
-        }
-        .inner {
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        /* Eyebrows & Headings */
-        .eyebrow {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 2.5px;
-            color: var(--green);
-            margin-bottom: 24px;
-            display: block;
-        }
-        .container-light .eyebrow {
-            color: #007A4D;
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 28px;
-            letter-spacing: -1.5px;
-        }
-
-        p.sub {
-            font-size: 1.1rem;
-            color: var(--grey-light);
-            margin-bottom: 48px;
-            max-width: 860px;
-        }
-        .container-light p.sub {
-            color: var(--grey-dark);
-        }
-
-        /* Magnetic Buttons */
-        .cta-group {
-            display: flex;
-            gap: 16px;
-            margin-bottom: 60px;
-            flex-direction: column;
-        }
-        .btn {
-            display: inline-block;
-            text-align: center;
-            padding: 20px 32px;
-            font-weight: 800;
-            text-decoration: none;
-            font-size: 0.86rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            transition: color 0.25s, background-color 0.25s, border-color 0.25s;
-            will-change: transform;
-        }
-        .btn-primary {
-            background: var(--green);
-            color: var(--black);
-            border: 2px solid var(--green);
-        }
-        .btn-primary:hover {
-            background: transparent;
-            color: var(--green);
-        }
-        .container-light .btn-primary {
-            background: var(--black);
-            color: var(--white);
-            border: 2px solid var(--black);
-        }
-        .container-light .btn-primary:hover {
-            background: transparent;
-            color: var(--black);
-        }
-        .btn-secondary {
-            background: var(--surface-dark);
-            color: var(--white);
-            border: 2px solid var(--surface-dark);
-        }
-
-        /* Metrics */
-        .metrics-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 16px;
-        }
-        .metric-card {
-            background: var(--surface-dark);
-            padding: 28px 24px;
-        }
-        .metric-card .num {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 2.2rem;
-            font-weight: 700;
-            color: var(--green);
-            display: block;
-            margin-bottom: 8px;
-        }
-        .metric-card .label {
-            font-size: 0.75rem;
-            color: var(--grey-light);
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            font-weight: 700;
-        }
-
-        /* Section Titles */
-        .section-title {
-            font-size: 2rem;
-            font-weight: 800;
-            margin-bottom: 18px;
-            letter-spacing: -1px;
-        }
-        .section-sub {
-            font-size: 1.05rem;
-            color: var(--grey-light);
-            margin-bottom: 50px;
-        }
-        .container-light .section-sub {
-            color: var(--grey-dark);
-        }
-
-        /* Editorial Cards */
-        .card-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 24px;
-        }
-        .card {
-            background: var(--surface-dark);
-            padding: 40px 28px;
-        }
-        .container-light .card {
-            background: var(--surface-light);
-            color: var(--black);
-        }
-        .card-num {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 2rem;
-            font-weight: 400;
-            color: var(--green);
-            opacity: 0.5;
-            display: block;
-            margin-bottom: 20px;
-            line-height: 1;
-        }
-        .container-light .card-num {
-            color: #007A4D;
-        }
-        .card h3 {
-            font-size: 1.35rem;
-            font-weight: 800;
-            margin-bottom: 14px;
-        }
-        .card p {
-            font-size: 1rem;
-            color: var(--grey-light);
-        }
-        .container-light .card p {
-            color: var(--grey-dark);
-        }
-
-        /* Project Showcase */
-        .project-card {
-            background: var(--white);
-            color: var(--black);
-            margin-bottom: 44px;
-            overflow: hidden;
-            border: 1px solid rgba(0,0,0,0.08);
-        }
-        .project-img-wrap {
-            width: 100%;
-            height: 300px;
-            background: #111;
-            position: relative;
-            overflow: hidden;
-        }
-        .project-img-wrap img, .project-img-wrap video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 35%;
-            display: block;
-        }
-
-        .project-content {
-            padding: 36px 28px;
-            background: var(--white);
-        }
-        .project-tag {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: #007A4D;
-            margin-bottom: 12px;
-            display: block;
-        }
-        .project-content h3 {
-            font-size: 1.65rem;
-            font-weight: 800;
-            margin-bottom: 12px;
-            color: var(--black);
-        }
-        .project-content p {
-            font-size: 1rem;
-            color: var(--grey-dark);
-            margin-bottom: 24px;
-        }
-        .project-footer-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-            flex-wrap: wrap;
-            padding-top: 24px;
-            border-top: 1px solid rgba(0,0,0,0.08);
-        }
-        .project-stat {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            color: var(--grey-dark);
-        }
-        .project-link {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            color: #007A4D;
-            text-decoration: none;
-        }
-        .project-link:hover {
-            text-decoration: underline;
-        }
-
-        /* Care Box */
-        .care-box {
-            background: var(--surface-light);
-            color: var(--black);
-            padding: 44px 28px;
-            border: 1px solid rgba(0,0,0,0.08);
-        }
-        .care-box h2 {
-            font-size: 1.85rem;
-            font-weight: 800;
-            margin-bottom: 16px;
-            color: var(--black);
-        }
-        .care-box p {
-            font-size: 1rem;
-            color: var(--grey-dark);
-            margin-bottom: 32px;
-        }
-        .scope-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 14px;
-        }
-        .scope-item {
-            background: var(--white);
-            color: var(--black);
-            padding: 20px 22px;
-            font-size: 0.9rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            border: 1px solid rgba(0,0,0,0.06);
-        }
-        .scope-marker {
-            width: 8px;
-            height: 8px;
-            background: #007A4D;
-            flex-shrink: 0;
-        }
-
-        /* FAQ Accordion */
-        details.faq-item {
-            background: var(--surface-dark);
-            color: var(--white);
-            margin-bottom: 16px;
-        }
-        details.faq-item summary {
-            padding: 24px;
-            font-weight: 800;
-            font-size: 1.05rem;
-            cursor: pointer;
-            list-style: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-            color: var(--white);
-        }
-        details.faq-item summary::-webkit-details-marker {
-            display: none;
-        }
-        details.faq-item summary::after {
-            content: '+';
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 1.4rem;
-            color: var(--green);
-            flex-shrink: 0;
-        }
-        details.faq-item[open] summary::after {
-            content: '−';
-        }
-        details.faq-item .faq-answer {
-            padding: 0 24px 24px 24px;
-            font-size: 1rem;
-            color: var(--grey-light);
-        }
-
-        /* Form Section */
-        #contact-form {
-            background: #f5f4f0;
-            padding-top: 100px;
-            padding-bottom: 100px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            position: relative;
-            z-index: 10;
-        }
-        #contact-form h2, #contact-form p, #contact-form label, #contact-form input, #contact-form textarea, #contact-form select {
-            color: var(--black) !important;
-        }
-        .form-layout {
-            max-width: 1100px;
-            margin: 0 auto;
-            width: 100%;
-            padding: 0 24px;
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 3.5rem;
-            align-items: start;
-        }
-        .form-info h2 { margin-bottom: 0.5rem; font-size: 2rem; font-weight: 800; }
-        .form-info p { margin-bottom: 1.5rem; line-height: 1.7; color: var(--grey-dark); }
-        .contact-details {
-            margin-top: 2.5rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1.2rem;
-        }
-        .contact-detail {
-            display: flex;
-            flex-direction: column;
-            gap: 0.25rem;
-        }
-        .contact-detail-label {
-            font-size: 0.72rem;
-            letter-spacing: 0.08em;
-            color: var(--black);
-            font-weight: 500;
-            font-family: 'JetBrains Mono', monospace;
-        }
-        .contact-detail-value {
-            font-size: 1rem;
-            color: var(--black);
-            text-decoration: none;
-            transition: opacity 0.2s;
-            font-weight: 600;
-            word-break: break-word;
-        }
-        .contact-detail-value:hover { opacity: 0.7; }
-        
-        .form-wrap {
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-        }
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            border-bottom: 1px solid rgba(0,0,0,0.12);
-            padding: 1.6rem 0;
-        }
-        .form-group:first-child { border-top: 1px solid rgba(0,0,0,0.12); }
-        .form-group label {
-            font-size: 0.72rem;
-            letter-spacing: 0.08em;
-            color: var(--black);
-            font-weight: 500;
-            font-family: 'JetBrains Mono', monospace;
-        }
-        .form-group input,
-        .form-group textarea,
-        .form-group select {
-            background: transparent;
-            border: none;
-            outline: none;
-            color: var(--black);
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 1rem;
-            font-weight: 300;
-            line-height: 1.6;
-            width: 100%;
-            padding: 0;
-            resize: none;
-            appearance: none;
-            -webkit-appearance: none;
-        }
-        .form-group input::placeholder,
-        .form-group textarea::placeholder { color: rgba(0,0,0,0.4); }
-        .form-group textarea { min-height: 120px; }
-        .select-wrap { position: relative; }
-        .select-wrap::after {
-            content: '↓';
-            position: absolute;
-            right: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--black);
-            font-size: 0.9rem;
-            pointer-events: none;
-        }
-        .form-group select option { background: #f5f4f0; color: var(--black); }
-        
-        .form-submit {
-            margin-top: 2rem;
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-        }
-        .btn-submit {
-            background: var(--black);
-            color: #FFFFFF !important;
-            border: none;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 0.85rem;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            padding: 1.1rem 2.4rem;
-            border-radius: 0 !important;
-            cursor: pointer;
-            transition: opacity 0.2s, transform 0.2s;
-        }
-        .btn-submit:hover { opacity: 0.85; transform: translateY(-2px); }
-        .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-        .form-note {
-            font-size: 0.78rem;
-            color: var(--grey-dark);
-            line-height: 1.6;
-            max-width: 28ch;
-            font-family: 'JetBrains Mono', monospace;
-        }
-        .shortcut-hint {
-            display: inline-block;
-            margin-bottom: 1.2rem;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            color: var(--grey-dark);
-        }
-        .shortcut-key {
-            background: rgba(0,0,0,0.08);
-            padding: 2px 6px;
-            border: 1px solid rgba(0,0,0,0.15);
-            font-weight: 700;
-        }
-        .form-status {
-            display: none;
-            margin-top: 2rem;
-            padding: 1.5rem;
-            border-radius: 0 !important;
-            font-size: 0.88rem;
-            line-height: 1.6;
-        }
-        .form-status.success {
-            display: block;
-            border: 1px solid rgba(0,245,160,0.5);
-            background: rgba(0,245,160,0.1);
-            color: var(--black);
-        }
-        .form-status.error {
-            display: block;
-            border: 1px solid rgba(255,100,100,0.4);
-            background: rgba(255,100,100,0.1);
-            color: #b30000;
-        }
-
-        /* FIXED REVEAL FOOTER (Pinned at viewport bottom underneath page flow) */
-        footer {
-            background-color: var(--green);
-            color: var(--black);
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 380px; /* Matches body margin-bottom */
-            z-index: 1;
-            padding: 90px 24px 20px 24px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .footer-inner {
-            max-width: 1350px;
-            width: 100%;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            gap: 72px;
-        }
-        .footer-top-row {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 40px;
-            align-items: start;
-        }
-        .footer-brand-col .logo {
-            font-size: 1.5rem;
-            color: var(--black);
-            margin-bottom: 16px;
-            display: inline-flex;
-        }
-        .footer-brand-col .logo .dot {
-            background-color: var(--white);
-        }
-        .footer-tagline {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--grey-dark);
-            max-width: 320px;
-            line-height: 1.5;
-        }
-
-        /* Social Links Column */
-        .footer-social-col {
-            display: flex;
-            flex-direction: column;
-        }
-        .footer-social-links {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-        .footer-social-links li a {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--black);
-            text-decoration: none;
-            transition: opacity 0.2s;
-            display: inline-block;
-        }
-        .footer-social-links li a:hover {
-            opacity: 0.5;
-        }
-
-        .footer-bottom-row {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            padding-top: 24px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--grey-dark);
-        }
-        .footer-bottom-info {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-        .footer-bottom-right {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-        .footer-bottom-right a {
-            color: var(--grey-dark);
-            text-decoration: none;
-            transition: opacity 0.2s;
-        }
-        .footer-bottom-right a:hover {
-            opacity: 0.5;
-        }
-
-        @media (min-width: 768px) {
-            .nav-toggle { display: none; }
-            .nav-desktop { display: flex; }
-            .mobile-menu-overlay { display: none !important; }
-            .top-bar { padding: 28px 40px; }
-            .container-dark, .container-light { padding: 160px 36px; }
-            h1 { font-size: 3.6rem; }
-            .section-title { font-size: 2.3rem; }
-            .cta-group { flex-direction: row; }
-            .metrics-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
-            .metric-card { padding: 36px 28px; }
-            .metric-card .num { font-size: 2.4rem; }
-            .project-img-wrap { height: 380px; }
-            .project-content { padding: 48px 40px; }
-            .care-box { padding: 60px 48px; }
-            .scope-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
-            #contact-form { padding-top: 140px; padding-bottom: 140px; }
-            
-            body { margin-bottom: 340px; }
-            footer { height: 340px; padding: 90px 40px 20px 40px; }
-            .footer-inner {
-                gap: 96px;
-            }
-            .footer-top-row {
-                grid-template-columns: 1fr auto;
-                justify-content: space-between;
-            }
-            .footer-social-col {
-                text-align: right;
-            }
-            .footer-bottom-row {
-                flex-direction: row;
-                justify-content: space-between;
-                align-items: center;
-                border-top: none;
-                padding-top: 0;
-            }
-            .footer-bottom-info {
-                flex-direction: row;
-                gap: 24px;
-            }
-        }
-        @media (min-width: 901px) {
-            .form-layout {
-                grid-template-columns: 1fr 1fr;
-                gap: 4rem clamp(3rem, 6vw, 7rem);
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhoop | Websites, Technical Setup, SEO & Business Automation</title>
+<meta name="description" content="Dhoop helps UK businesses with hand-coded websites, technical setup, SEO and practical AI automation. Clear digital solutions without unnecessary complexity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap"></noscript>
+<link rel="stylesheet" href="css/style.css">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "Dhoop",
-  "url": "https://www.madebydhoop.co.uk",
-  "description": "Bournemouth web design agency specializing in fast, clean-coded websites built for Google Web Vitals, SEO performance, and long-term scalability.",
-  "priceRange": "££",
-  "areaServed": [
-    {
-      "@type": "AdministrativeArea",
-      "name": "Bournemouth"
-    },
-    {
-      "@type": "AdministrativeArea",
-      "name": "Christchurch"
-    },
-    {
-      "@type": "AdministrativeArea",
-      "name": "Poole"
-    }
+  "@context":"https://schema.org",
+  "@type":"ProfessionalService",
+  "name":"Dhoop",
+  "url":"https://www.madebydhoop.co.uk",
+  "description":"Digital solutions for UK businesses: hand-coded websites, technical setup, SEO and practical business automation.",
+  "priceRange":"££",
+  "areaServed":[
+    {"@type":"Country","name":"United Kingdom"},
+    {"@type":"AdministrativeArea","name":"Bournemouth"},
+    {"@type":"AdministrativeArea","name":"Poole"},
+    {"@type":"AdministrativeArea","name":"Christchurch"}
   ]
 }
 </script>
-
 </head>
 <body>
-
-    <div class="sticky-clock" id="stickyClock" aria-hidden="true">BOURNEMOUTH · --:--:--</div>
-
-    <header class="top-bar">
-        <div class="top-bar-inner">
-            <a href="#" class="logo">Dhoop<span class="dot"></span></a>
-            
-            <nav class="nav-desktop">
-                <a href="#work">Work</a>
-                <a href="#services">Services</a>
-                <a href="#standards">Standards</a>
-                <a href="#contact-form">Contact</a>
-            </nav>
-
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </header>
-
-    <div class="mobile-menu-overlay" id="mobileMenu">
-        <ul class="mobile-menu-links">
-            <li><a href="#work" class="mobile-link">01. Work</a></li>
-            <li><a href="#services" class="mobile-link">02. Services</a></li>
-            <li><a href="#standards" class="mobile-link">03. Standards</a></li>
-            <li><a href="#contact-form" class="mobile-link">04. Contact</a></li>
-        </ul>
-        <div class="mobile-menu-footer">
-            <span>MADEBYDHOOP.CO.UK</span>
-            <span>BOURNEMOUTH, UK</span>
-        </div>
+<div class="sticky-clock" id="stickyClock" aria-hidden="true">BOURNEMOUTH · --:--:--</div>
+<header class="top-bar">
+  <div class="top-bar-inner">
+    <a href="index-revised.html" class="logo">Dhoop<span class="dot"></span></a>
+    <nav class="nav-desktop" aria-label="Main navigation">
+      <a href="#work">Work</a>
+      <a href="#services">What We Do</a>
+      <a href="about.html">About</a>
+      <a href="#contact-form">Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-menu-overlay" id="mobileMenu">
+  <ul class="mobile-menu-links">
+    <li><a href="#work" class="mobile-link">01. Work</a></li>
+    <li><a href="#services" class="mobile-link">02. What We Do</a></li>
+    <li><a href="about.html" class="mobile-link">03. About</a></li>
+    <li><a href="#contact-form" class="mobile-link">04. Contact</a></li>
+  </ul>
+  <div class="mobile-menu-footer"><span>MADEBYDHOOP.CO.UK</span><span>BOURNEMOUTH, UK</span></div>
+</div>
+<main>
+<section class="container-dark noise-bg">
+  <div class="inner">
+    <span class="eyebrow">// Digital Solutions for UK Businesses</span>
+    <h1>Everything your business needs to make the most of the web and modern technology.</h1>
+    <p class="sub">Hand-coded websites, proper technical setup, stronger online visibility, and practical AI tools — without the bloat, complexity or ongoing headaches.</p>
+    <div class="cta-group">
+      <a href="#contact-form" class="btn btn-primary magnetic-btn">Start a Conversation</a>
+      <a href="#work" class="btn btn-secondary magnetic-btn">View Recent Work</a>
     </div>
+    <div class="metrics-grid">
+      <div class="metric-card"><span class="num">100</span><span class="label">Lighthouse</span></div>
+      <div class="metric-card"><span class="num">&lt;1.5s</span><span class="label">Load Speed</span></div>
+      <div class="metric-card"><span class="num">0</span><span class="label">Bloat / Plugins</span></div>
+    </div>
+  </div>
+</section>
 
-    <main>
-        <!-- HERO SECTION -->
-        <section class="container-dark noise-bg">
-            <div class="inner">
-                <span class="eyebrow">// Hand Coded Websites Bournemouth</span>
-                <h1>Stop sending big clients to a website that holds you back.</h1>
-                <p class="sub">We build bespoke, hand-coded websites in Bournemouth for ambitious UK businesses. Zero laggy page builders, technical SEO baked in from line one, and full Google indexing so new customers actually find you.</p>
+<section id="work" class="container-light">
+  <div class="inner">
+    <span class="eyebrow">// Portfolio</span>
+    <h2 class="section-title">Selected Projects.</h2>
+    <p class="section-sub">Real work built for speed, clarity and the practical needs of each business.</p>
+    <div class="project-card">
+      <div class="project-img-wrap"><img class="parallax-media" src="https://images.unsplash.com/photo-1584432383613-82c341c2b84d?q=75&amp;w=680&amp;fm=webp" alt="Stomp project preview" loading="lazy"></div>
+      <div class="project-content"><span class="project-tag">Bespoke Web Design</span><h3>Stomp</h3><p>A clean, responsive hand-coded build replacing a sluggish WordPress theme, improving the mobile experience and reducing unnecessary overhead.</p><div class="project-footer-row"><span class="project-stat">100/100 Lighthouse &bull; Sub-1.5s Load</span><a href="https://www.stompdownsouth.com/" target="_blank" rel="noopener" class="project-link">View Live Site &rarr;</a></div></div>
+    </div>
+    <div class="project-card">
+      <div class="project-img-wrap"><img class="parallax-media" src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?q=75&amp;w=740&amp;fm=webp" alt="Bjorn and Strand project preview" loading="lazy"></div>
+      <div class="project-content"><span class="project-tag">Performance &amp; SEO</span><h3>Bjorn &amp; Strand</h3><p>A minimalist website structure designed to present professional services clearly, with a lightweight build and search-friendly foundations.</p><div class="project-footer-row"><span class="project-stat">Google Indexed &bull; Zero Plugins</span><a href="http://www.bjornstrand.co.uk/" target="_blank" rel="noopener" class="project-link">View Live Site &rarr;</a></div></div>
+    </div>
+    <div class="project-card">
+      <div class="project-img-wrap"><img class="parallax-media" src="https://raw.githubusercontent.com/Made-by-Dhoop/dhoop/main/images/rd-plumbing-screen1.webp" alt="RD Plumbing project preview" loading="lazy"></div>
+      <div class="project-content"><span class="project-tag">Web Design, Performance &amp; Local SEO</span><h3>RD Plumbing</h3><p>A hand-coded website for a local service business, designed to work well on mobile, explain services clearly and support local search visibility.</p><div class="project-footer-row"><span class="project-stat">Sub-1s Load &bull; Local SEO</span><a href="https://www.rd-plumbing.co.uk/" target="_blank" rel="noopener" class="project-link">View Live Site &rarr;</a></div></div>
+    </div>
+    <div class="project-card">
+      <div class="project-img-wrap"><img class="parallax-media" src="https://raw.githubusercontent.com/Made-by-Dhoop/dhoop/main/images/digital-borders-screen1.webp" alt="Digital Borders project preview" loading="lazy"></div>
+      <div class="project-content"><span class="project-tag">Digital Platform &amp; SEO</span><h3>Digital Borders</h3><p>A lightweight digital platform built around clear structure, fast delivery and straightforward user journeys.</p><div class="project-footer-row"><span class="project-stat">Performance Focused &bull; Zero Plugins</span><a href="http://www.digital-borders.co.uk/" target="_blank" rel="noopener" class="project-link">View Live Site &rarr;</a></div></div>
+    </div>
+  </div>
+</section>
 
-                <div class="cta-group">
-                    <a href="#contact-form" class="btn btn-primary magnetic-btn">Start a Conversation</a>
-                    <a href="#work" class="btn btn-secondary magnetic-btn">View Recent Work</a>
-                </div>
+<section id="services" class="container-dark noise-bg">
+  <div class="inner">
+    <span class="eyebrow">// What We Do</span>
+    <h2 class="section-title">Four practical areas. One clear approach.</h2>
+    <p class="section-sub">Whether you need a new website, help launching one, stronger visibility, or tools that reduce admin — we focus on what actually moves the business forward.</p>
+    <div class="card-grid">
+      <a href="web-design.html" class="card">
+        <span class="card-num">01</span>
+        <h3>Web Design &amp; Development</h3>
+        <p>Fast, bespoke websites built around your business. Clean code, responsive layouts and no unnecessary page builders, plugins or bloat.</p>
+        <span class="card-link">Learn more →</span>
+      </a>
+      <a href="technical-setup.html" class="card">
+        <span class="card-num">02</span>
+        <h3>Website Launch &amp; Technical Setup</h3>
+        <p>Already have a website, or built one using AI? We handle domains, DNS, hosting, business email, SSL and getting it properly online.</p>
+        <span class="card-link">Learn more →</span>
+      </a>
+      <a href="seo-visibility.html" class="card">
+        <span class="card-num">03</span>
+        <h3>SEO &amp; Digital Visibility</h3>
+        <p>Help the right customers find you. Technical SEO, local search, Google Business Profile, structured data and clear content.</p>
+        <span class="card-link">Learn more →</span>
+      </a>
+      <a href="ai-automation.html" class="card">
+        <span class="card-num">04</span>
+        <h3>AI &amp; Business Automation</h3>
+        <p>Practical AI tools and automations that reduce repetitive work — enquiries, follow-ups and everyday business tasks.</p>
+        <span class="card-link">Learn more →</span>
+      </a>
+    </div>
+  </div>
+</section>
 
-                <div class="metrics-grid">
-                    <div class="metric-card">
-                        <span class="num">100</span>
-                        <span class="label">Lighthouse</span>
-                    </div>
-                    <div class="metric-card">
-                        <span class="num">&lt;1.5s</span>
-                        <span class="label">Load Speed</span>
-                    </div>
-                    <div class="metric-card">
-                        <span class="num">0</span>
-                        <span class="label">Bloat / Plugins</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+<section id="standards" class="container-light">
+  <div class="inner">
+    <div class="care-box">
+      <span class="eyebrow" style="color:#007A4D!important">// How We Work</span>
+      <h2>Technology should make running your business easier.</h2>
+      <p>A website is only one part of a solid digital setup. Getting everything connected, visible and working properly matters just as much. Whether you’re starting from scratch or improving what you already have, we focus on clear results without unnecessary complexity.</p>
+      <div class="scope-grid">
+        <div class="scope-item"><span class="scope-marker"></span>Website Design &amp; Development</div>
+        <div class="scope-item"><span class="scope-marker"></span>Domain, DNS &amp; Website Hosting</div>
+        <div class="scope-item"><span class="scope-marker"></span>Business Email Configuration</div>
+        <div class="scope-item"><span class="scope-marker"></span>Google Search &amp; Local SEO</div>
+        <div class="scope-item"><span class="scope-marker"></span>AI Integration &amp; Automation</div>
+        <div class="scope-item"><span class="scope-marker"></span>Ongoing Website Support</div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        <!-- SELECTED WORK -->
-        <section id="work" class="container-light">
-            <div class="inner">
-                <span class="eyebrow">// Portfolio</span>
-                <h2 class="section-title">Selected Hand-Coded Projects.</h2>
-                <p class="section-sub">Real work built for speed, clean aesthetics, and conversion.</p>
+<section id="faq" class="container-dark noise-bg">
+  <div class="inner">
+    <span class="eyebrow">// FAQ</span>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <p class="section-sub">Straight answers about websites, technical setup, search visibility and automation.</p>
+    <details class="faq-item" open><summary>What services does Dhoop provide?</summary><div class="faq-answer">Dhoop helps businesses with four connected areas: bespoke web design and development, website launch and technical setup, SEO and digital visibility, and practical AI and business automation. You can use us for one specific job or for several parts of your digital setup.</div></details>
+    <details class="faq-item"><summary>Can you help if I already have a website?</summary><div class="faq-answer">Yes. We can review an existing website, help with technical problems, improve its performance and search foundations, or assist with moving it to suitable hosting. You do not need to start again to get help.</div></details>
+    <details class="faq-item"><summary>Can you put an AI-built website online?</summary><div class="faq-answer">Yes. If you have generated or built a website using AI, we can help with the practical steps needed to launch it, including domain and DNS configuration, hosting, SSL, business email considerations and Google indexing. We can also review the code and identify issues before launch.</div></details>
+    <details class="faq-item"><summary>Can you set up my domain and business email?</summary><div class="faq-answer">We can help configure domain records, connect your website to hosting and set up the DNS records needed for business email. Email services have their own providers and costs, which we will explain before making changes.</div></details>
+    <details class="faq-item"><summary>Will you get my website showing on Google?</summary><div class="faq-answer">We can put the technical foundations in place, including Google Search Console verification, sitemap submission, sensible page titles and descriptions, structured headings and indexing checks. Google decides when and where pages appear, so nobody can honestly guarantee a particular ranking or position.</div></details>
+    <details class="faq-item"><summary>Can you improve my local SEO?</summary><div class="faq-answer">Yes. Work can include local landing pages, Google Business Profile improvements, consistent business information, structured data and useful service content. The aim is to help search engines and potential customers understand what you offer and where you work.</div></details>
+    <details class="faq-item"><summary>What do you mean by AI and business automation?</summary><div class="faq-answer">Practical uses of AI and automation that help a business operate more smoothly. Examples include handling routine enquiries, organising information, sending follow-ups and connecting everyday tools. The right solution depends on the task and should save time rather than add complexity.</div></details>
+    <details class="faq-item"><summary>Do you look after hosting, domains and ongoing updates?</summary><div class="faq-answer">We can help manage hosting, domain configuration, SSL and ongoing website changes. The exact arrangement depends on the project, and any recurring third-party costs are made clear before you commit.</div></details>
+    <details class="faq-item"><summary>Where are you based?</summary><div class="faq-answer">Dhoop is based in Bournemouth and works with businesses locally and across the UK. Many website, technical setup and SEO projects can be handled remotely.</div></details>
+  </div>
+</section>
 
-                <div class="project-card">
-                    <div class="project-img-wrap">
-                        <img class="parallax-media" src="https://images.unsplash.com/photo-1584432383613-82c341c2b84d?q=75&w=680&fm=webp" alt="Stomp Project Preview" loading="lazy">
-                    </div>
-                    <div class="project-content">
-                        <span class="project-tag">Bespoke Web Design</span>
-                        <h3>Stomp</h3>
-                        <p>Clean, ultra-responsive hand-coded build replacing a sluggish WordPress theme to eliminate mobile friction and load instantly.</p>
-                        <div class="project-footer-row">
-                            <span class="project-stat">100/100 Lighthouse &bull; Sub-1.5s Load</span>
-                            <a href="https://www.stompdownsouth.com/" target="_blank" rel="noopener" class="project-link">View Live Site &rarr;</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-img-wrap">
-                        <img class="parallax-media" src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?q=75&w=740&fm=webp" alt="Bjorn & Strand Project Preview" loading="lazy">
-                    </div>
-                    <div class="project-content">
-                        <span class="project-tag">Performance &amp; SEO</span>
-                        <h3>Bjorn &amp; Strand</h3>
-                        <p>Minimalist structural architecture designed to showcase professional services with zero bloat and complete search visibility.</p>
-                        <div class="project-footer-row">
-                            <span class="project-stat">Google Indexed &bull; Zero Plugins</span>
-                            <a href="http://www.bjornstrand.co.uk/" target="_blank" rel="noopener" class="project-link">View Live Site &rarr;</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-img-wrap">
-                        <img class="parallax-media" src="https://raw.githubusercontent.com/Made-by-Dhoop/dhoop/main/images/rd-plumbing-screen1.webp" alt="RD Plumbing Project Preview" loading="lazy">
-                    </div>
-                    <div class="project-content">
-                        <span class="project-tag">Bespoke Web Design &amp; Performance</span>
-                        <h3>RD Plumbing</h3>
-                        <p>High-performance hand-coded web architecture engineered for local service conversion, mobile speed, and local search visibility.</p>
-                        <div class="project-footer-row">
-                            <span class="project-stat">Sub-1s Load &bull; Local SEO</span>
-                            <a href="https://www.rd-plumbing.co.uk/" target="_blank" rel="noopener" class="project-link">View Live Site &rarr;</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-img-wrap">
-                        <img class="parallax-media" src="https://raw.githubusercontent.com/Made-by-Dhoop/dhoop/main/images/digital-borders-screen1.webp" alt="Digital Borders Project Preview" loading="lazy">
-                    </div>
-                    <div class="project-content">
-                        <span class="project-tag">Full-Stack Architecture &amp; SEO</span>
-                        <h3>Digital Borders</h3>
-                        <p>Clean digital platform built with zero bloat, lightning-fast edge delivery, and optimized conversion pathways.</p>
-                        <div class="project-footer-row">
-                            <span class="project-stat">100/100 Lighthouse &bull; Zero Plugins</span>
-                            <a href="http://www.digital-borders.co.uk/" target="_blank" rel="noopener" class="project-link">View Live Site &rarr;</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SERVICES -->
-        <section id="services" class="container-dark noise-bg">
-            <div class="inner">
-                <span class="eyebrow">// Capabilities</span>
-                <h2 class="section-title">Designed for speed, optimized for search, built without compromise.</h2>
-                <p class="section-sub">A great-looking site is useless if nobody finds it on Google or it stalls on mobile.</p>
-                
-                <div class="card-grid">
-                    <div class="card">
-                        <span class="card-num">01</span>
-                        <h3>Hand-Coded Speed &amp; Conversion</h3>
-                        <p>Every second your page takes to load on mobile costs you leads. Our clean HTML, CSS, and JavaScript sites load instantaneously so local buyers and corporate clients engage immediately.</p>
-                    </div>
-                    <div class="card">
-                        <span class="card-num">02</span>
-                        <h3>Technical SEO &amp; Google Indexing</h3>
-                        <p>We don't just launch and hope. We configure Google Search Console, submit XML sitemaps, structure your meta titles, headings, and schema data, and optimize for local Bournemouth and UK search terms.</p>
-                    </div>
-                    <div class="card">
-                        <span class="card-num">03</span>
-                        <h3>Enterprise-Grade Credibility</h3>
-                        <p>Look like the market leader you are. We build sharp, zero-glitch websites that give high-value clients complete confidence in working with you.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- STANDARDS -->
-        <section id="standards" class="container-light">
-            <div class="inner">
-                <div class="care-box">
-                    <span class="eyebrow" style="color: #007A4D !important;">// Complete Execution</span>
-                    <h2>AI can write code. We run the whole machine.</h2>
-                    <p>Anyone can generate a rough layout with AI—but raw code doesn't rank on Google or win clients. Dhoop handles every moving part required to launch, index, and maintain a revenue-ready website:</p>
-                    <div class="scope-grid">
-                        <div class="scope-item"><span class="scope-marker"></span>Google Listing &amp; Indexing</div>
-                        <div class="scope-item"><span class="scope-marker"></span>On-Page &amp; Local SEO</div>
-                        <div class="scope-item"><span class="scope-marker"></span>Domain &amp; DNS Setup</div>
-                        <div class="scope-item"><span class="scope-marker"></span>High-Speed UK Hosting</div>
-                        <div class="scope-item"><span class="scope-marker"></span>SSL &amp; Hardened Security</div>
-                        <div class="scope-item"><span class="scope-marker"></span>Ongoing Care &amp; Edits</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- FAQ -->
-        <section id="faq" class="container-dark noise-bg">
-            <div class="inner">
-                <span class="eyebrow">// FAQ</span>
-                <h2 class="section-title">Frequently Asked Questions</h2>
-                <p class="section-sub">Straight answers on SEO, Google visibility, and how we manage your site.</p>
-
-                <details class="faq-item" open>
-                    <summary>What is the scope of website sizes you design and build?</summary>
-                    <div class="faq-answer">
-                        We build websites of all sizes—from high-impact single-page landing pages and boutique portfolios to large, multi-page business platforms. Because every site is hand-coded from scratch, there are no rigid platform limits, plugin dependencies, or template restrictions.
-                    </div>
-                </details>
-
-                <details class="faq-item">
-                    <summary>Are your services exclusively limited to web design?</summary>
-                    <div class="faq-answer">
-                        We started with high-performance web design and technical SEO, but our engineering capabilities extend beyond standard sites. We also build custom web applications, interactive digital tools, and bespoke software solutions tailored to your exact business workflow.
-                    </div>
-                </details>
-
-                <details class="faq-item">
-                    <summary>Will you get my new website listed and showing on Google?</summary>
-                    <div class="faq-answer">
-                        Yes. Every website we build includes full Google Search Console verification, XML sitemap submission, clean URL architecture, and properly structured meta titles, descriptions, and heading tags.
-                    </div>
-                </details>
-
-                <details class="faq-item">
-                    <summary>How does hand-coded web design improve SEO?</summary>
-                    <div class="faq-answer">
-                        Google uses Core Web Vitals and mobile page speed as direct ranking signals. Our hand-coded sites hit 99–100 Lighthouse performance scores, giving you a clean technical foundation.
-                    </div>
-                </details>
-
-                <details class="faq-item">
-                    <summary>Why hire Dhoop when anyone can make a site with AI?</summary>
-                    <div class="faq-answer">
-                        Generating code is the easy 10%. Making a website commercially effective requires persuasive copywriting, technical SEO, Google indexing, DNS and SSL configuration, fast hosting, and ongoing maintenance. We handle every detail end-to-end.
-                    </div>
-                </details>
-
-                <details class="faq-item">
-                    <summary>Do you look after hosting, domains, security, and updates?</summary>
-                    <div class="faq-answer">
-                        Everything is taken care of. We handle domain setup, fast hosting, SSL certificates, and uptime monitoring—and whenever you need text, photos, or new pages added, just message us directly and we update it for you.
-                    </div>
-                </details>
-            </div>
-        </section>
-
-        <!-- CONTACT SECTION (Slides over fixed footer) -->
-        <section id="contact-form">
-            <div class="form-layout">
-                <div class="form-info">
-                    <span class="eyebrow" style="color: #007A4D !important;">// No Obligation</span>
-                    <h2>Tell us what you need</h2>
-                    <div class="shortcut-hint">Press <span class="shortcut-key">/</span> on your keyboard to jump straight to the form</div>
-                    <p>Fill in the form and we'll come back with an honest assessment — no jargon, no sales pressure, just a clear conversation about what's right for your business.</p>
-                    <div class="contact-details">
-                        <div class="contact-detail">
-                            <span class="contact-detail-label">EMAIL</span>
-                            <a href="mailto:hello@madebydhoop.co.uk" class="contact-detail-value">hello@madebydhoop.co.uk</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div>
-                    <form
-                        id="contactForm"
-                        action="https://formspree.io/f/maqvpgka"
-                        method="POST"
-                        class="form-wrap"
-                    >
-                        <div class="form-group">
-                            <label for="name">YOUR NAME</label>
-                            <input
-                                type="text"
-                                id="name"
-                                name="name"
-                                placeholder="Jane Smith"
-                                required
-                                autocomplete="name"
-                            >
-                        </div>
-
-                        <div class="form-group">
-                            <label for="email">EMAIL ADDRESS</label>
-                            <input
-                                type="email"
-                                id="email"
-                                name="email"
-                                placeholder="jane@yourbusiness.co.uk"
-                                required
-                                autocomplete="email"
-                            >
-                        </div>
-
-                        <div class="form-group">
-                            <label for="service">WHAT CAN WE HELP WITH?</label>
-                            <div class="select-wrap">
-                                <select id="service" name="service" required>
-                                    <option value="" disabled selected>Select what you need...</option>
-                                    <option value="bespoke-website">Bespoke Website Build</option>
-                                    <option value="web-app">Custom Web Application</option>
-                                    <option value="ai-integration">AI Feature Integration</option>
-                                    <option value="performance-audit">Performance &amp; Technical SEO Audit</option>
-                                    <option value="managed-hosting">Managed Hosting &amp; Ongoing Care</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="message">TELL US A BIT MORE</label>
-                            <textarea
-                                id="message"
-                                name="message"
-                                placeholder="What's the project? What's not working? What are you trying to achieve?"
-                                required
-                            ></textarea>
-                        </div>
-
-                        <input type="text" name="_gotcha" style="display:none">
-
-                        <div class="form-submit">
-                            <button type="submit" class="btn-submit" id="submitBtn">Send Message</button>
-                            <p class="form-note">We'll come back to you within one working day.</p>
-                        </div>
-
-                        <div class="form-status" id="formStatus"></div>
-                    </form>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- FIXED REVEAL FOOTER WITH SOCIAL LINKS -->
-    <footer>
-        <div class="footer-inner">
-            <div class="footer-top-row">
-                <div class="footer-brand-col">
-                    <a href="#" class="logo">Dhoop<span class="dot"></span></a>
-                    <p class="footer-tagline">Hand-coded websites in Bournemouth. Built for zero bloat, lightning speed, and local Google search visibility.</p>
-                </div>
-                
-                <div class="footer-social-col">
-                    <ul class="footer-social-links">
-                        <li><a href="https://www.instagram.com/madebydhoop/?hl=en" target="_blank" rel="noopener">Instagram &nearr;</a></li>
-                        <li><a href="https://www.linkedin.com/company/dhoop-agency" target="_blank" rel="noopener">LinkedIn &nearr;</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="footer-bottom-row">
-                <div class="footer-bottom-info">
-                    <span id="footerClock">--:--:-- AM</span>
-                    <span>BOURNEMOUTH, UK</span>
-                </div>
-                <div class="footer-bottom-right">
-                    <span>&copy; 2026 DHOOP LTD. ALL RIGHTS RESERVED.</span>
-                    <a href="#">Top ↑</a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- JavaScript -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Mobile Menu
-            const navToggle = document.getElementById('navToggle');
-            const mobileMenu = document.getElementById('mobileMenu');
-            const mobileLinks = document.querySelectorAll('.mobile-link');
-
-            if (navToggle && mobileMenu) {
-                navToggle.addEventListener('click', () => {
-                    navToggle.classList.toggle('active');
-                    mobileMenu.classList.toggle('active');
-                    document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : 'auto';
-                });
-            }
-
-            mobileLinks.forEach(link => {
-                link.addEventListener('click', () => {
-                    navToggle.classList.remove('active');
-                    mobileMenu.classList.remove('active');
-                    document.body.style.overflow = 'auto';
-                });
-            });
-
-            // Live Bournemouth Clock & Open-Meteo Temperature
-            let cachedTemp = '--°C';
-            async function fetchBournemouthTemp() {
-                try {
-                    const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=50.72&longitude=-1.88&current=temperature_2m');
-                    const data = await res.json();
-                    if (data && data.current && typeof data.current.temperature_2m === 'number') {
-                        cachedTemp = Math.round(data.current.temperature_2m) + '°C';
-                    }
-                } catch (e) {
-                    // fallback quietly
-                }
-            }
-            fetchBournemouthTemp();
-            setInterval(fetchBournemouthTemp, 600000);
-
-            function updateStudioClock() {
-                const now = new Date();
-                const timeStr = now.toLocaleTimeString('en-GB', {
-                    timeZone: 'Europe/London',
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    second: '2-digit'
-                });
-
-                const stickyClock = document.getElementById('stickyClock');
-                const footerClock = document.getElementById('footerClock');
-
-                if (stickyClock) {
-                    stickyClock.textContent = `BOURNEMOUTH · ${cachedTemp} · ${timeStr} UK`;
-                }
-                if (footerClock) {
-                    footerClock.textContent = `${cachedTemp} · ${timeStr}`;
-                }
-            }
-
-            updateStudioClock();
-            setInterval(updateStudioClock, 1000);
-
-            // Hide Side Vertical Ticker When Reaching the Bottom Footer
-            const stickyClock = document.getElementById('stickyClock');
-            window.addEventListener('scroll', () => {
-                const scrollPosition = window.innerHeight + window.scrollY;
-                const threshold = document.documentElement.scrollHeight - 300;
-                
-                if (stickyClock) {
-                    if (scrollPosition >= threshold) {
-                        stickyClock.classList.add('hidden');
-                    } else {
-                        stickyClock.classList.remove('hidden');
-                    }
-                }
-            });
-
-            // Magnetic Hover Pull on Primary Buttons
-            const magneticBtns = document.querySelectorAll('.magnetic-btn');
-            magneticBtns.forEach(btn => {
-                btn.addEventListener('mousemove', (e) => {
-                    const rect = btn.getBoundingClientRect();
-                    const x = e.clientX - rect.left - rect.width / 2;
-                    const y = e.clientY - rect.top - rect.height / 2;
-                    btn.style.transform = `translate(${x * 0.25}px, ${y * 0.25}px)`;
-                });
-                btn.addEventListener('mouseleave', () => {
-                    btn.style.transform = 'translate(0px, 0px)';
-                });
-            });
-
-            // Keyboard Shortcut '/'
-            window.addEventListener('keydown', (e) => {
-                if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA' && document.activeElement.tagName !== 'SELECT') {
-                    e.preventDefault();
-                    const nameInput = document.getElementById('name');
-                    if (nameInput) {
-                        nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                        nameInput.focus();
-                    }
-                }
-            });
-
-            // Form Submission
-            const form = document.getElementById('contactForm');
-            const btn = document.getElementById('submitBtn');
-            const status = document.getElementById('formStatus');
-
-            if (form && btn && status) {
-                form.addEventListener('submit', async (e) => {
-                    e.preventDefault();
-                    btn.disabled = true;
-                    btn.textContent = 'Sending...';
-                    status.className = 'form-status';
-
-                    try {
-                        const res = await fetch(form.action, {
-                            method: 'POST',
-                            body: new FormData(form),
-                            headers: { 'Accept': 'application/json' }
-                        });
-
-                        if (res.ok) {
-                            status.className = 'form-status success';
-                            status.textContent = "Thanks — we've received your message and will be in touch within one working day.";
-                            form.reset();
-                        } else {
-                            throw new Error('Send failed');
-                        }
-                    } catch {
-                        status.className = 'form-status error';
-                        status.textContent = "Something went wrong. Please try emailing us directly at hello@madebydhoop.co.uk";
-                    }
-
-                    btn.disabled = false;
-                    btn.textContent = 'Send Message';
-                });
-            }
-        });
-    </script>
+<section id="contact-form">
+  <div class="form-layout">
+    <div class="form-info">
+      <span class="eyebrow" style="color:#007A4D!important">// No Obligation</span>
+      <h2>Tell us what you need</h2>
+      <div class="shortcut-hint">Press <span class="shortcut-key">/</span> on your keyboard to jump straight to the form</div>
+      <p>Tell us a little about what you're trying to achieve. We'll come back with an honest assessment — no jargon, no sales pressure, just a clear conversation about what makes sense for your business.</p>
+      <div class="contact-details"><div class="contact-detail"><span class="contact-detail-label">EMAIL</span><a href="mailto:hello@madebydhoop.co.uk" class="contact-detail-value">hello@madebydhoop.co.uk</a></div></div>
+    </div>
+    <div>
+      <form id="contactForm" action="https://formspree.io/f/maqvpgka" method="POST" class="form-wrap">
+        <div class="form-group"><label for="name">YOUR NAME</label><input type="text" id="name" name="name" placeholder="Jane Smith" required autocomplete="name"></div>
+        <div class="form-group"><label for="email">EMAIL ADDRESS</label><input type="email" id="email" name="email" placeholder="jane@yourbusiness.co.uk" required autocomplete="email"></div>
+        <div class="form-group"><label for="service">WHAT CAN WE HELP WITH?</label><div class="select-wrap"><select id="service" name="service" required><option value="" disabled selected>Select what you need...</option><option value="web-design">Web Design &amp; Development</option><option value="technical-setup">Website Launch &amp; Technical Setup</option><option value="seo-visibility">SEO &amp; Digital Visibility</option><option value="ai-automation">AI &amp; Business Automation</option><option value="website-support">Hosting &amp; Ongoing Support</option><option value="other">Something Else</option></select></div></div>
+        <div class="form-group"><label for="message">TELL US A BIT MORE</label><textarea id="message" name="message" placeholder="What's the project? What's not working? What are you trying to achieve?" required></textarea></div>
+        <input type="text" name="_gotcha" style="display:none">
+        <div class="form-submit"><button type="submit" class="btn-submit" id="submitBtn">Send Message</button><p class="form-note">We'll come back to you within one working day.</p></div>
+        <div class="form-status" id="formStatus"></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top-row">
+      <div class="footer-brand-col"><a href="index-revised.html" class="logo">Dhoop<span class="dot"></span></a><p class="footer-tagline">Digital solutions for UK businesses. Websites, technical setup, SEO and automation — built around simplicity, performance and practical results.</p></div>
+      <div class="footer-social-col"><ul class="footer-social-links"><li><a href="https://www.instagram.com/madebydhoop/?hl=en" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="https://www.linkedin.com/company/dhoop-agency" target="_blank" rel="noopener">LinkedIn ↗</a></li></ul></div>
+    </div>
+    <div class="footer-bottom-row"><div class="footer-bottom-info"><span id="footerClock">--:--:--</span><span>BOURNEMOUTH, UK</span></div><div class="footer-bottom-right"><span>© 2026 DHOOP LTD. ALL RIGHTS RESERVED.</span><a href="#">Top ↑</a></div></div>
+  </div>
+</footer>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const navToggle=document.getElementById('navToggle');
+  const mobileMenu=document.getElementById('mobileMenu');
+  const mobileLinks=document.querySelectorAll('.mobile-link');
+  function closeMenu(){if(navToggle&&mobileMenu){navToggle.classList.remove('active');mobileMenu.classList.remove('active');navToggle.setAttribute('aria-expanded','false');document.body.style.overflow='';}}
+  if(navToggle&&mobileMenu){navToggle.addEventListener('click',()=>{const active=mobileMenu.classList.toggle('active');navToggle.classList.toggle('active',active);navToggle.setAttribute('aria-expanded',String(active));document.body.style.overflow=active?'hidden':'';});}
+  mobileLinks.forEach(link=>link.addEventListener('click',closeMenu));
+  let cachedTemp='--°C';
+  async function fetchBournemouthTemp(){try{const res=await fetch('https://api.open-meteo.com/v1/forecast?latitude=50.72&longitude=-1.88&current=temperature_2m');const data=await res.json();if(data&&data.current&&typeof data.current.temperature_2m==='number')cachedTemp=Math.round(data.current.temperature_2m)+'°C';}catch(e){}}
+  fetchBournemouthTemp();setInterval(fetchBournemouthTemp,600000);
+  function updateClock(){const now=new Date();const timeStr=now.toLocaleTimeString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',second:'2-digit'});const sticky=document.getElementById('stickyClock');const footerClock=document.getElementById('footerClock');if(sticky)sticky.textContent=`BOURNEMOUTH · ${cachedTemp} · ${timeStr} UK`;if(footerClock)footerClock.textContent=`${cachedTemp} · ${timeStr}`;}
+  updateClock();setInterval(updateClock,1000);
+  const stickyClock=document.getElementById('stickyClock');
+  function updateTickerVisibility(){const scrollPosition=window.innerHeight+window.scrollY;const threshold=document.documentElement.scrollHeight-300;if(stickyClock)stickyClock.classList.toggle('hidden',scrollPosition>=threshold);}
+  window.addEventListener('scroll',updateTickerVisibility,{passive:true});updateTickerVisibility();
+  document.querySelectorAll('.magnetic-btn').forEach(btn=>{btn.addEventListener('mousemove',e=>{const rect=btn.getBoundingClientRect();const x=e.clientX-rect.left-rect.width/2;const y=e.clientY-rect.top-rect.height/2;btn.style.transform=`translate(${x*.25}px,${y*.25}px)`;});btn.addEventListener('mouseleave',()=>{btn.style.transform='translate(0px,0px)';});});
+  window.addEventListener('keydown',e=>{const target=document.activeElement;if(e.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(target.tagName)){e.preventDefault();const nameInput=document.getElementById('name');if(nameInput){nameInput.scrollIntoView({behavior:'smooth',block:'center'});nameInput.focus();}}});
+  const form=document.getElementById('contactForm');const btn=document.getElementById('submitBtn');const status=document.getElementById('formStatus');
+  if(form&&btn&&status){form.addEventListener('submit',async e=>{e.preventDefault();btn.disabled=true;btn.textContent='Sending...';status.className='form-status';try{const res=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}});if(res.ok){status.className='form-status success';status.textContent="Thanks — we've received your message and will be in touch within one working day.";form.reset();}else throw new Error('Send failed');}catch(error){status.className='form-status error';status.textContent='Something went wrong. Please try emailing us directly at hello@madebydhoop.co.uk';}btn.disabled=false;btn.textContent='Send Message';});}
+});
+</script>
 </body>
 </html>
