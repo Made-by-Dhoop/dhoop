@@ -75,12 +75,18 @@
     <div class="inner">
       <span class="eyebrow">// Who it’s for</span>
       <h2 class="section-title">This is a good fit if you want</h2>
-      <div class="scope-grid" style="max-width:800px">
-        <div class="scope-item"><span class="scope-marker"></span>A new website that doesn’t rely on WordPress or page builders</div>
-        <div class="scope-item"><span class="scope-marker"></span>To replace a slow or outdated site</div>
-        <div class="scope-item"><span class="scope-marker"></span>Something that looks professional and loads quickly</div>
-        <div class="scope-item"><span class="scope-marker"></span>Full ownership of the code with no ongoing platform lock-in</div>
-      </div>
+      <style>
+        .fit-list{list-style:none;margin:0;padding:0;max-width:780px;border-top:1px solid rgba(255,255,255,0.14)}
+        .fit-item{display:flex;align-items:baseline;gap:24px;padding:24px 0;border-bottom:1px solid rgba(255,255,255,0.14);font-size:1.125rem;line-height:1.5;color:#fff;font-weight:500}
+        .fit-num{font-family:'JetBrains Mono',monospace;font-size:0.875rem;color:var(--green);letter-spacing:0.06em;flex-shrink:0}
+        @media(max-width:600px){.fit-item{gap:16px;padding:20px 0;font-size:1rem}}
+      </style>
+      <ul class="fit-list">
+        <li class="fit-item"><span class="fit-num">01</span><span>A new website that doesn’t rely on WordPress or page builders</span></li>
+        <li class="fit-item"><span class="fit-num">02</span><span>To replace a slow or outdated site</span></li>
+        <li class="fit-item"><span class="fit-num">03</span><span>Something that looks professional and loads quickly</span></li>
+        <li class="fit-item"><span class="fit-num">04</span><span>Full ownership of the code with no ongoing platform lock-in</span></li>
+      </ul>
       <p style="margin-top:48px;max-width:640px;color:var(--grey-light)">If you already have a site built with AI or another tool and just need help launching it properly, the <a href="technical-setup.html" style="color:var(--green)">Technical Setup</a> service is usually the better starting point.</p>
     </div>
   </section>
@@ -128,7 +134,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const mobileMenu=document.getElementById('mobileMenu');
   const mobileLinks=document.querySelectorAll('.mobile-link');
   function closeMenu(){if(navToggle&&mobileMenu){navToggle.classList.remove('active');mobileMenu.classList.remove('active');navToggle.setAttribute('aria-expanded','false');document.body.style.overflow='';}}
-  if(navToggle&&mobileMenu){navToggle.addEventListener('click',()=>{const active=mobileMenu.classList.toggle('active');navToggle.classList.toggle('active',active);navToggle.setAttribute('aria-expanded',String(active));document.body.style.overflow=active?'hidden':'';'});}
+  if(navToggle&&mobileMenu){navToggle.addEventListener('click',()=>{const active=mobileMenu.classList.toggle('active');navToggle.classList.toggle('active',active);navToggle.setAttribute('aria-expanded',String(active));document.body.style.overflow=active?'hidden':'';});}
   mobileLinks.forEach(link=>link.addEventListener('click',closeMenu));
   let cachedTemp='--°C';
   async function fetchBournemouthTemp(){try{const res=await fetch('https://api.open-meteo.com/v1/forecast?latitude=50.72&longitude=-1.88&current=temperature_2m');const data=await res.json();if(data&&data.current&&typeof data.current.temperature_2m==='number')cachedTemp=Math.round(data.current.temperature_2m)+'°C';}catch(e){}}
