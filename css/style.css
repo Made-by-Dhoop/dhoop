@@ -2,23 +2,23 @@
 *{box-sizing:border-box;margin:0;padding:0;border-radius:0!important;font-family:'Plus Jakarta Sans',sans-serif}
 html,body{scroll-behavior:smooth;overflow-x:hidden;max-width:100%;width:100%;background-color:var(--black)}
 body{color:var(--white);line-height:1.8;padding-top:74px;margin-bottom:380px}
-.sticky-clock{position:fixed;right:10px;bottom:16px;z-index:99;writing-mode:vertical-rl;transform:rotate(180deg);font-family:'JetBrains Mono',monospace;font-size:.65rem;font-weight:300;letter-spacing:1.5px;text-transform:uppercase;color:#fff;mix-blend-mode:difference;pointer-events:none;font-variant-numeric:tabular-nums;user-select:none;white-space:nowrap;transition:opacity .3s ease,visibility .3s ease;opacity:1;visibility:visible}
+.sticky-clock{position:fixed;right:10px;bottom:16px;z-index:980;writing-mode:vertical-rl;transform:rotate(180deg);font-family:'JetBrains Mono',monospace;font-size:.65rem;font-weight:300;letter-spacing:1.5px;text-transform:uppercase;color:#fff;mix-blend-mode:difference;pointer-events:none;font-variant-numeric:tabular-nums;user-select:none;white-space:nowrap;transition:opacity .3s ease,visibility .3s ease;opacity:1;visibility:visible}
 .sticky-clock.hidden{opacity:0;visibility:hidden}
 @media(min-width:768px){.sticky-clock{right:28px;bottom:36px;font-size:.76rem;letter-spacing:2.5px}}
 .noise-bg{position:relative}
 .noise-bg:before{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:1}
 .noise-bg>*{position:relative;z-index:2}
-.top-bar{background:var(--green);color:var(--black);padding:20px 24px;position:fixed;top:0;left:0;width:100%;z-index:107}
+.top-bar{background:var(--green);color:var(--black);padding:20px 24px;position:fixed;top:0;left:0;width:100%;z-index:1000}
 .top-bar-inner{max-width:1350px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
 .logo{font-weight:800;font-size:1.4rem;letter-spacing:-.03em;color:var(--black);text-decoration:none;display:inline-flex;align-items:baseline}
 .logo .dot{display:inline-block;width:.32em;height:.32em;background:var(--white);border-radius:50%!important;margin-left:.02em;vertical-align:baseline}
 .nav-desktop{display:none;gap:40px;align-items:center}
 .nav-desktop a{font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;text-decoration:none;color:var(--black);transition:opacity .2s}
 .nav-desktop a:hover{opacity:.6}
-.nav-toggle{display:flex;flex-direction:column;justify-content:space-between;width:30px;height:22px;background:transparent;border:0;cursor:pointer;z-index:106;padding:0}
+.nav-toggle{display:flex;flex-direction:column;justify-content:space-between;width:30px;height:22px;background:transparent;border:0;cursor:pointer;z-index:1002;padding:0;touch-action:manipulation}
 .nav-toggle span{display:block;width:100%;height:3px;background:var(--black);transition:all .3s ease}
-.mobile-menu-overlay{position:fixed;inset:0;width:100%;height:100dvh;background:var(--green);z-index:105;display:flex;flex-direction:column;justify-content:space-between;padding:100px 24px 30px;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease;overflow:hidden}
-.mobile-menu-overlay.active{opacity:1;visibility:visible}
+.mobile-menu-overlay{position:fixed;inset:0;width:100%;height:100dvh;background:var(--green);z-index:990;display:flex;flex-direction:column;justify-content:space-between;padding:100px 24px 30px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,visibility .3s ease;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.mobile-menu-overlay.active{opacity:1;visibility:visible;pointer-events:auto}
 .mobile-menu-links{list-style:none;display:flex;flex-direction:column;gap:24px;max-width:1100px;margin:auto 0;width:100%}
 .mobile-menu-links li a{font-size:2.2rem;font-weight:800;text-transform:uppercase;letter-spacing:-1.5px;color:var(--black);text-decoration:none;display:inline-block;transition:transform .2s}
 .mobile-menu-links li a:hover{transform:translateX(10px)}
@@ -79,7 +79,7 @@ details.faq-item{background:var(--surface-dark);color:var(--white);margin-bottom
 details.faq-item summary{padding:24px;font-weight:800;font-size:1.05rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--white)}
 details.faq-item summary::-webkit-details-marker{display:none}
 details.faq-item summary:after{content:'+';font-family:'JetBrains Mono',monospace;font-size:1.4rem;color:var(--green);flex-shrink:0}
-details.faq-item[open] summary:after{content:'−'}
+details.faq-item[open] summary:after{content:'\2212'}
 details.faq-item .faq-answer{padding:0 24px 24px;font-size:1rem;color:var(--grey-light)}
 #contact-form{background:#f5f4f0;padding-top:100px;padding-bottom:100px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:10}
 #contact-form h2,#contact-form p,#contact-form label,#contact-form input,#contact-form textarea,#contact-form select{color:var(--black)!important}
@@ -99,7 +99,7 @@ details.faq-item .faq-answer{padding:0 24px 24px;font-size:1rem;color:var(--grey
 .form-group input::placeholder,.form-group textarea::placeholder{color:rgba(0,0,0,.4)}
 .form-group textarea{min-height:120px}
 .select-wrap{position:relative}
-.select-wrap:after{content:'↓';position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--black);font-size:.9rem;pointer-events:none}
+.select-wrap:after{content:'\2193';position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--black);font-size:.9rem;pointer-events:none}
 .form-group select option{background:#f5f4f0;color:var(--black)}
 .form-submit{margin-top:2rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
 .btn-submit{background:var(--black);color:#fff!important;border:0;font-family:'Plus Jakarta Sans',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:1.1rem 2.4rem;cursor:pointer;transition:opacity .2s,transform .2s}
@@ -156,4 +156,3 @@ body{margin-bottom:340px}footer{height:340px;padding:90px 40px 20px}
   .about-hero{grid-template-columns:1fr 1.1fr;gap:80px}
   .about-photo{max-width:none;margin:0}
 }
-
