@@ -13,10 +13,11 @@
 <link rel="stylesheet" href="css/style.css">
 <style>
   .case-study-img {
-    margin-top: 28px;
-    border-radius: 12px;
+    margin: 32px auto 0;
+    max-width: 960px;
+    border-radius: 14px;
     overflow: hidden;
-    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.12);
     background: #fff;
   }
   .case-study-img img {
@@ -26,16 +27,23 @@
     object-fit: contain;
   }
   .case-study-img--mobile {
-    max-width: 380px;
-    margin: 28px auto 0;
+    max-width: 340px;
+    margin: 40px auto 0;
+    padding: 10px;
+    background: #0b0e17;
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+  }
+  .case-study-img--mobile img {
+    border-radius: 16px;
   }
   .case-study-caption {
-    margin: 10px 0 0;
-    font-size: 0.9rem;
-    color: rgba(0, 0, 0, 0.6);
-    line-height: 1.45;
-  }
-  .case-study-caption--center {
+    margin: 14px auto 0;
+    max-width: 720px;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: #222;
+    line-height: 1.5;
     text-align: center;
   }
   .fit-list--light {
@@ -51,13 +59,13 @@
     padding: 18px 0;
     border-bottom: 1px solid rgba(0, 0, 0, 0.12);
     font-size: 1.0625rem;
-    line-height: 1.45;
+    line-height: 1.5;
     color: #111;
     font-weight: 500;
   }
   .fit-num--light {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.875rem;
+    font-size: 0.9rem;
     color: #007A4D;
     letter-spacing: 0.06em;
     flex-shrink: 0;
@@ -72,12 +80,12 @@
     background: #141414;
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 12px;
-    padding: 26px;
+    padding: 28px;
   }
   .step-card__num {
     display: inline-block;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.875rem;
+    font-size: 0.9rem;
     color: #00D68F;
     letter-spacing: 0.08em;
     margin-bottom: 12px;
@@ -85,11 +93,12 @@
   .step-card h3 {
     margin: 0 0 10px;
     color: #fff;
-    font-size: 1.2rem;
+    font-size: 1.25rem;
   }
   .step-card p {
     margin: 0;
-    color: rgba(255, 255, 255, 0.78);
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 1.02rem;
     line-height: 1.55;
   }
   .inline-live-link {
@@ -108,6 +117,9 @@
       gap: 14px;
       padding: 16px 0;
       font-size: 1rem;
+    }
+    .case-study-caption {
+      font-size: 0.98rem;
     }
   }
 </style>
@@ -177,12 +189,12 @@
     <div class="case-study-img">
       <img src="images/rd-plumbing-screen1.webp" alt="RD Plumbing desktop website preview" loading="eager">
     </div>
-    <p class="case-study-caption case-study-caption--center">Desktop view — clear services, upfront messaging and direct contact details.</p>
+    <p class="case-study-caption">Desktop view — clear services, upfront messaging and direct contact details.</p>
 
     <div class="case-study-img case-study-img--mobile">
       <img src="images/rd-plumbing-mobile-view2.PNG" alt="RD Plumbing mobile view screenshot" loading="eager">
     </div>
-    <p class="case-study-caption case-study-caption--center">Mobile view — built for local customers searching on their phone.</p>
+    <p class="case-study-caption">Mobile view — built for local customers searching on their phone.</p>
   </div>
 </section>
 
