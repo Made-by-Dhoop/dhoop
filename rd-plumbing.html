@@ -25,26 +25,18 @@
     display: block;
     object-fit: contain;
   }
+  .case-study-img--mobile {
+    max-width: 380px;
+    margin: 28px auto 0;
+  }
   .case-study-caption {
     margin: 10px 0 0;
     font-size: 0.9rem;
     color: rgba(0, 0, 0, 0.6);
     line-height: 1.45;
   }
-  .case-study-grid-2 {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-    margin-top: 28px;
-  }
-  .case-study-grid-2 .case-study-img {
-    margin-top: 0;
-  }
-  .case-study-grid-2 .case-study-img--mobile img {
-    max-height: 620px;
-    width: auto;
-    max-width: 100%;
-    margin: 0 auto;
+  .case-study-caption--center {
+    text-align: center;
   }
   .fit-list--light {
     list-style: none;
@@ -107,7 +99,6 @@
     text-underline-offset: 3px;
   }
   @media (max-width: 820px) {
-    .case-study-grid-2,
     .step-cards-grid {
       grid-template-columns: 1fr;
     }
@@ -182,14 +173,16 @@
     <span class="eyebrow" style="color:#007A4D!important">// The Brief</span>
     <h2 class="section-title">No website, no clutter—just a proper foundation.</h2>
     <p class="section-sub">RD Plumbing is an old-school local trade business that previously relied purely on word-of-mouth with no website in place. We built a straightforward, hand-coded site at <a href="https://www.rd-plumbing.co.uk/" target="_blank" rel="noopener" class="inline-live-link">rd-plumbing.co.uk</a> that explains services clearly and works cleanly on mobile.</p>
-    <div class="case-study-grid-2">
-      <div class="case-study-img">
-        <img src="images/rd-plumbing-screen1.webp" alt="RD Plumbing desktop website preview" loading="eager">
-      </div>
-      <div class="case-study-img case-study-img--mobile">
-        <img src="images/rd-plumbing-mobile-view2.PNG" alt="RD Plumbing mobile view screenshot" loading="eager">
-      </div>
+
+    <div class="case-study-img">
+      <img src="images/rd-plumbing-screen1.webp" alt="RD Plumbing desktop website preview" loading="eager">
     </div>
+    <p class="case-study-caption case-study-caption--center">Desktop view — clear services, upfront messaging and direct contact details.</p>
+
+    <div class="case-study-img case-study-img--mobile">
+      <img src="images/rd-plumbing-mobile-view2.PNG" alt="RD Plumbing mobile view screenshot" loading="eager">
+    </div>
+    <p class="case-study-caption case-study-caption--center">Mobile view — built for local customers searching on their phone.</p>
   </div>
 </section>
 
@@ -268,7 +261,6 @@
   </div>
 </section>
 </main>
-
 
 <footer>
   <div class="footer-inner">
