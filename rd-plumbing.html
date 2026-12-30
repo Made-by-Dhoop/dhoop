@@ -11,6 +11,52 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap"></noscript>
 <link rel="stylesheet" href="css/style.css">
+<style>
+  .case-study-img {
+    margin-top: 28px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: #fff;
+  }
+  .case-study-img img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+  }
+  .fit-list--light {
+    list-style: none;
+    margin: 32px 0 0;
+    padding: 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
+  }
+  .fit-item--light {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    color: #111;
+    font-weight: 500;
+  }
+  .fit-num--light {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.875rem;
+    color: #007A4D;
+    letter-spacing: 0.06em;
+    flex-shrink: 0;
+  }
+  @media (max-width: 600px) {
+    .fit-item--light {
+      gap: 14px;
+      padding: 16px 0;
+      font-size: 1rem;
+    }
+  }
+</style>
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -73,7 +119,7 @@
     <span class="eyebrow" style="color:#007A4D!important">// The Brief</span>
     <h2 class="section-title">No website, no clutter—just a proper foundation.</h2>
     <p class="section-sub">RD Plumbing is an old-school local trade business that previously relied purely on word-of-mouth with no website in place. The goal wasn't a bloated agency site or ongoing retainer—it was a straightforward, fast site that explains the services clearly and works cleanly on a phone.</p>
-    <div class="project-img-wrap" style="margin-top:32px;">
+    <div class="case-study-img">
       <img src="images/rd-plumbing-screen1.webp" alt="RD Plumbing desktop website preview" loading="eager">
     </div>
   </div>
@@ -115,7 +161,7 @@
       <span class="eyebrow" style="color:#007A4D!important">// Performance Proof</span>
       <h2>Speed &amp; PageSpeed Snapshot</h2>
       <p>Removing page builders and unnecessary scripts keeps the site lean, responsive, and easy for search engines to crawl.</p>
-      <div class="project-img-wrap" style="margin-top:24px;">
+      <div class="case-study-img">
         <img src="images/rd-plumbing-pagespeed.png" alt="RD Plumbing Google PageSpeed Insights results" loading="lazy">
       </div>
       <ul class="fit-list--light">
