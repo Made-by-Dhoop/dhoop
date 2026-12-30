@@ -31,35 +31,46 @@
   .case-study-img--ai {
     max-width: 780px;
     padding: 14px;
-    background: #141414;
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.12);
   }
   .case-study-img--ai img {
     border-radius: 8px;
   }
   .case-study-img--mobile {
     max-width: 440px;
-    margin: 40px auto 0;
+    margin: 32px auto 0;
     padding: 12px;
     background: #0b0e17;
     border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
   }
   .case-study-img--mobile img {
     border-radius: 16px;
   }
-  .case-study-caption {
-    margin: 14px auto 0;
-    max-width: 740px;
-    font-size: 1.05rem;
-    font-weight: 500;
+  .fit-list--light {
+    list-style: none;
+    margin: 32px 0 0;
+    padding: 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.14);
+  }
+  .fit-item--light {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+    font-size: 1.08rem;
     line-height: 1.5;
-    text-align: center;
+    color: #111;
+    font-weight: 500;
   }
-  .case-study-caption--light {
-    color: #222;
-  }
-  .case-study-caption--dark {
-    color: rgba(255, 255, 255, 0.78);
+  .fit-num--light {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.92rem;
+    color: #007A4D;
+    letter-spacing: 0.06em;
+    flex-shrink: 0;
   }
   .fit-list--dark {
     list-style: none;
@@ -89,7 +100,7 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
-    margin-top: 28px;
+    margin-top: 36px;
   }
   .step-card {
     background: #141414;
@@ -133,13 +144,11 @@
     }
   }
   @media (max-width: 600px) {
+    .fit-item--light,
     .fit-item--dark {
       gap: 16px;
       padding: 16px 0;
       font-size: 1rem;
-    }
-    .case-study-caption {
-      font-size: 0.98rem;
     }
   }
 </style>
@@ -190,7 +199,7 @@
     <p class="sub">From zero online presence to a fast, hand-coded, mobile-first website with clean technical setup, reviews and calls coming through Google / Maps.</p>
     <div class="cta-group">
       <a href="https://www.rd-plumbing.co.uk/" target="_blank" rel="noopener" class="btn btn-primary magnetic-btn">Visit Live Site &rarr;</a>
-      <a href="index.html#contact-form" class="btn btn-secondary magnetic-btn">Discuss a Similar Build</a>
+      <a href="index.html#contact-form" class="btn btn-secondary magnetic-btn" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.35);">Discuss a Similar Build</a>
     </div>
     <div class="metrics-grid">
       <div class="metric-card"><span class="num">100</span><span class="label">Lighthouse</span></div>
@@ -204,25 +213,21 @@
   <div class="inner">
     <span class="eyebrow" style="color:#007A4D!important">// The Brief</span>
     <h2 class="section-title">No website, no clutter—just a proper foundation.</h2>
-    <p class="section-sub">RD Plumbing is an old-school local trade business that previously relied purely on word-of-mouth with no website in place. We built a straightforward, hand-coded site at <a href="https://www.rd-plumbing.co.uk/" target="_blank" rel="noopener" class="inline-live-link inline-live-link--light">rd-plumbing.co.uk</a> that explains services clearly and works cleanly on mobile.</p>
-
+    <p class="section-sub">RD Plumbing is an old-school local trade business that previously relied purely on word-of-mouth with no website in place. We built a straightforward, hand-coded site at <a href="https://www.rd-plumbing.co.uk/" target="_blank" rel="noopener" class="inline-live-link inline-live-link--light">rd-plumbing.co.uk</a> that puts core services, pricing clarity, and direct contact front and centre.</p>
     <div class="case-study-img">
       <img src="images/rd-plumbing-screen1.webp" alt="RD Plumbing desktop website preview" loading="eager">
     </div>
-    <p class="case-study-caption case-study-caption--light">Desktop view — clear services, upfront messaging and direct contact details.</p>
-
-    <div class="case-study-img case-study-img--mobile">
-      <img src="images/rd-plumbing-mobile-view2.PNG" alt="RD Plumbing mobile view screenshot" loading="eager">
-    </div>
-    <p class="case-study-caption case-study-caption--light">Mobile view — built for local customers searching on their phone.</p>
   </div>
 </section>
 
 <section class="container-dark noise-bg">
   <div class="inner">
-    <span class="eyebrow">// What We Built</span>
-    <h2 class="section-title">Clean code, properly wired underneath.</h2>
-    <p class="section-sub">Everything a local service business actually needs online—without WordPress themes, page builders, or unnecessary third-party plugins.</p>
+    <span class="eyebrow">// Mobile Experience &amp; Build</span>
+    <h2 class="section-title">Built for people searching on their phone.</h2>
+    <p class="section-sub">Most urgent trade searches happen on mobile. The layout keeps navigation tight, services readable, and calling effortless—backed by pure HTML and CSS with zero WordPress plugins or page builders.</p>
+    <div class="case-study-img case-study-img--mobile">
+      <img src="images/rd-plumbing-mobile-view2.PNG" alt="RD Plumbing mobile view screenshot" loading="eager">
+    </div>
     <div class="step-cards-grid">
       <div class="step-card">
         <span class="step-card__num">01</span>
@@ -248,21 +253,20 @@
   </div>
 </section>
 
-<section class="container-dark noise-bg">
+<section class="container-light">
   <div class="inner">
-    <span class="eyebrow">// Improvements &amp; Real Feedback</span>
-    <h2 class="section-title">What changed for RD Plumbing.</h2>
-    <p class="section-sub">Moving from a word-of-mouth-only setup to a verified, fast web presence gave the business a real place to send customers and back up local listings. View the live build at <a href="https://www.rd-plumbing.co.uk/" target="_blank" rel="noopener" class="inline-live-link inline-live-link--dark">www.rd-plumbing.co.uk</a>.</p>
-    <ul class="fit-list--dark">
-      <li class="fit-item--dark"><span class="fit-num--dark">01</span><span><strong>Google / Maps enquiries:</strong> Now receiving calls directly from Google and Maps searches instead of relying solely on past referrals.</span></li>
-      <li class="fit-item--dark"><span class="fit-num--dark">02</span><span><strong>Customer reviews in place:</strong> Real reviews are now building local trust alongside the site and profile details.</span></li>
-      <li class="fit-item--dark"><span class="fit-num--dark">03</span><span><strong>Mobile usability:</strong> Phone visitors can check services and tap to call straight away without fighting a heavy layout.</span></li>
-      <li class="fit-item--dark"><span class="fit-num--dark">04</span><span><strong>Lower technical drag:</strong> Zero WordPress plugins or page builders to patch, break, or slow down.</span></li>
+    <span class="eyebrow" style="color:#007A4D!important">// Improvements &amp; AI Discovery</span>
+    <h2 class="section-title">What changed after launch.</h2>
+    <p class="section-sub">With a verified web presence at <a href="https://www.rd-plumbing.co.uk/" target="_blank" rel="noopener" class="inline-live-link inline-live-link--light">www.rd-plumbing.co.uk</a>, RD Plumbing now has reviews in place, calls coming through Google and Maps, and clear details that search and AI summaries can read accurately.</p>
+    <ul class="fit-list--light">
+      <li class="fit-item--light"><span class="fit-num--light">01</span><span><strong>Google / Maps enquiries:</strong> Now receiving calls directly from Google and Maps searches instead of relying solely on past referrals.</span></li>
+      <li class="fit-item--light"><span class="fit-num--light">02</span><span><strong>Customer reviews in place:</strong> Real reviews are now building local trust alongside the site and profile details.</span></li>
+      <li class="fit-item--light"><span class="fit-num--light">03</span><span><strong>Mobile usability:</strong> Phone visitors can check services and tap to call straight away without fighting a heavy layout.</span></li>
+      <li class="fit-item--light"><span class="fit-num--light">04</span><span><strong>Lower technical drag:</strong> Zero WordPress plugins or page builders to patch, break, or slow down.</span></li>
     </ul>
     <div class="case-study-img case-study-img--ai">
       <img src="images/rd-plumbing-ai-discovery.PNG" alt="Google AI Overview displaying RD Plumbing website, contact details, hours, service area and 5/5 reviews" loading="lazy">
     </div>
-    <p class="case-study-caption case-study-caption--dark">Snapshot showing Google AI Overview pulling RD Plumbing's website, hours, service area, services and reviews directly from the clean site structure and profile.</p>
   </div>
 </section>
 
