@@ -223,7 +223,7 @@ section.hero-editorial .inner {
   }
 }
 
-/* Case study viewports: lifted upward to reduce top letterboxing */
+/* Case study viewports: balanced framing keeping top edge intact */
 #work .project-img-wrap {
   height: auto !important;
   aspect-ratio: 16 / 9;
@@ -237,8 +237,8 @@ section.hero-editorial .inner {
   width: 100%;
   height: 100%;
   object-fit: cover !important;
-  object-position: center 65% !important;
-  transform: translateY(-10%) scale(1.12) !important;
+  object-position: center 45% !important;
+  transform: translateY(-4%) scale(1.04) !important;
 }
 
 /* Unified footer typography & layout */
@@ -477,32 +477,27 @@ footer .footer-bottom-right a {
   border-bottom: 1.5px solid #00F5A0;
 }
 
+/* Clean box-free comparison indicators */
 .cmp-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
-  font-size: 0.8rem;
+  width: auto;
+  height: auto;
+  background: none !important;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem;
   font-weight: 700;
   line-height: 1;
-  flex-shrink: 0;
-  overflow: hidden;
 }
 
 .cmp-yes {
-  background: #00F5A0;
-  color: #062119;
+  color: #00F5A0;
 }
 
-.cmp-no {
-  background: #e86b2c;
-  color: #fff;
-}
-
+.cmp-no,
 .cmp-mid {
-  background: rgba(255, 255, 255, 0.14);
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.35);
 }
 
 @media (max-width: 768px) {
@@ -992,44 +987,44 @@ footer .footer-bottom-right a {
           <tr>
             <th scope="row">Sub-1.5s load speed out of the box</th>
             <td class="compare-highlight"><span class="cmp-icon cmp-yes" aria-label="Yes">✓</span></td>
-            <td><span class="cmp-icon cmp-no" aria-label="No">✕</span></td>
-            <td><span class="cmp-icon cmp-mid" aria-label="Partial">–</span></td>
+            <td><span class="cmp-icon cmp-no" aria-label="No">–</span></td>
+            <td><span class="cmp-icon cmp-mid" aria-label="No">–</span></td>
           </tr>
           <tr>
             <th scope="row">Zero plugins to update or break</th>
             <td class="compare-highlight"><span class="cmp-icon cmp-yes" aria-label="Yes">✓</span></td>
-            <td><span class="cmp-icon cmp-no" aria-label="No">✕</span></td>
+            <td><span class="cmp-icon cmp-no" aria-label="No">–</span></td>
             <td><span class="cmp-icon cmp-yes" aria-label="Yes">✓</span></td>
           </tr>
           <tr>
             <th scope="row">Built for local SEO &amp; AI discovery</th>
             <td class="compare-highlight"><span class="cmp-icon cmp-yes" aria-label="Yes">✓</span></td>
-            <td><span class="cmp-icon cmp-mid" aria-label="Partial">–</span></td>
-            <td><span class="cmp-icon cmp-mid" aria-label="Partial">–</span></td>
+            <td><span class="cmp-icon cmp-mid" aria-label="No">–</span></td>
+            <td><span class="cmp-icon cmp-mid" aria-label="No">–</span></td>
           </tr>
           <tr>
             <th scope="row">No constant security patching</th>
             <td class="compare-highlight"><span class="cmp-icon cmp-yes" aria-label="Yes">✓</span></td>
-            <td><span class="cmp-icon cmp-no" aria-label="No">✕</span></td>
+            <td><span class="cmp-icon cmp-no" aria-label="No">–</span></td>
             <td><span class="cmp-icon cmp-yes" aria-label="Yes">✓</span></td>
           </tr>
           <tr>
             <th scope="row">You own 100% of the code</th>
             <td class="compare-highlight"><span class="cmp-icon cmp-yes" aria-label="Yes">✓</span></td>
-            <td><span class="cmp-icon cmp-mid" aria-label="Partial">–</span></td>
-            <td><span class="cmp-icon cmp-no" aria-label="No">✕</span></td>
+            <td><span class="cmp-icon cmp-mid" aria-label="No">–</span></td>
+            <td><span class="cmp-icon cmp-no" aria-label="No">–</span></td>
           </tr>
           <tr>
             <th scope="row">Domain, DNS &amp; email wired properly</th>
             <td class="compare-highlight"><span class="cmp-icon cmp-yes" aria-label="Yes">✓</span></td>
-            <td><span class="cmp-icon cmp-no" aria-label="No">✕</span></td>
-            <td><span class="cmp-icon cmp-no" aria-label="No">✕</span></td>
+            <td><span class="cmp-icon cmp-no" aria-label="No">–</span></td>
+            <td><span class="cmp-icon cmp-no" aria-label="No">–</span></td>
           </tr>
           <tr>
             <th scope="row">Low overhead, no bloated retainers</th>
             <td class="compare-highlight"><span class="cmp-icon cmp-yes" aria-label="Yes">✓</span></td>
-            <td><span class="cmp-icon cmp-no" aria-label="No">✕</span></td>
-            <td><span class="cmp-icon cmp-mid" aria-label="Partial">–</span></td>
+            <td><span class="cmp-icon cmp-no" aria-label="No">–</span></td>
+            <td><span class="cmp-icon cmp-mid" aria-label="No">–</span></td>
           </tr>
         </tbody>
       </table>
