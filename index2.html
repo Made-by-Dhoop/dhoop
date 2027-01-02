@@ -12,7 +12,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap"></noscript>
 <link rel="stylesheet" href="css/style.css">
 <style>
-/* Match off-black surface across header and hero with zero top gap */
+/* Seamless off-black header & hero with zero top bar/band */
 body {
   padding-top: 0 !important;
   background-color: #0b0f0d !important;
@@ -20,19 +20,20 @@ body {
 
 .top-bar {
   position: fixed !important;
-  top: 0;
-  left: 0;
-  width: 100%;
-  background: rgba(11, 15, 13, 0.92) !important;
-  backdrop-filter: blur(8px);
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  background: #0b0f0d !important;
   color: var(--white) !important;
-  border-bottom: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
   z-index: 1000;
 }
 
 .top-bar-inner,
 .footer-inner {
-  max-width: none !important;
+  max-width: min(1440px, 94vw) !important;
   width: 100% !important;
   position: relative;
 }
@@ -72,25 +73,25 @@ body {
   color: var(--white) !important;
 }
 
-/* Keep hero and lower sections aligned to the same container width & padding */
+/* Consistent container alignment across hero and sections */
 .inner,
 .form-layout {
   max-width: min(1440px, 94vw) !important;
 }
 
-/* Editorial Hero — visible above the fold on load */
+/* Editorial Hero — compact above-the-fold framing */
 .hero-editorial {
   background: #0b0f0d !important;
   min-height: auto !important;
   margin-top: 0 !important;
-  padding-top: 124px !important;
-  padding-bottom: 72px !important;
+  padding-top: 104px !important;
+  padding-bottom: 52px !important;
 }
 
 .hero-editorial .inner {
   display: flex;
   flex-direction: column;
-  gap: 44px;
+  gap: 32px;
 }
 
 .hero-top-grid {
@@ -107,14 +108,14 @@ body {
   font-size: 0.78rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.55);
-  margin-bottom: 16px;
+  color: rgba(255, 255, 255, 0.58);
+  margin-bottom: 12px;
 }
 
 .hero-statement {
-  font-size: clamp(2.1rem, 4vw, 3.6rem);
+  font-size: clamp(2.1rem, 4vw, 3.55rem);
   font-weight: 600;
-  line-height: 1.12;
+  line-height: 1.1;
   letter-spacing: -0.03em;
   color: var(--white);
   margin: 0;
@@ -125,11 +126,11 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-  margin-top: 24px;
+  margin-top: 20px;
 }
 
 .hero-actions .btn {
-  padding: 14px 24px;
+  padding: 13px 22px;
   font-size: 0.85rem;
   font-weight: 600;
   text-transform: none;
@@ -139,16 +140,16 @@ body {
 .hero-bottom-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 24px;
+  gap: 20px;
   align-items: center;
-  padding-top: 24px;
+  padding-top: 20px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .hero-subcopy {
   font-size: 1rem;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.8);
   margin: 0;
 }
 
@@ -161,11 +162,11 @@ body {
 .hero-meta-item {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .hero-meta-num {
-  font-size: 1.5rem;
+  font-size: 1.45rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--green);
@@ -174,7 +175,7 @@ body {
 
 .hero-meta-label {
   font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(255, 255, 255, 0.65);
 }
 
 @media (min-width: 900px) {
@@ -187,9 +188,10 @@ body {
 /* Case study image framing */
 #work .project-img-wrap {
   height: auto !important;
-  aspect-ratio: 16 / 9;
-  max-height: 540px;
+  aspect-ratio: 4 / 3;
+  max-height: 520px;
   background: #0d1310;
+  overflow: hidden;
 }
 
 #work .project-img-wrap img,
@@ -198,6 +200,7 @@ body {
   height: 100%;
   object-fit: cover !important;
   object-position: top center !important;
+  transform: none !important;
 }
 
 /* Unified footer typography & layout */
@@ -658,7 +661,7 @@ footer .footer-bottom-right a {
 
 .pricing-trust-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1.15fr 0.85fr;
   gap: 1.5rem;
   margin-top: 1.5rem;
 }
