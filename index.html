@@ -331,22 +331,28 @@
 }
 
 /* Rescue / AI & DIY Repair Spotlight */
+#rescue .eyebrow {
+  color: rgba(255, 255, 255, 0.45) !important;
+  letter-spacing: 0.1em;
+}
+
 #rescue .rescue-card {
   margin-top: 2.25rem;
   background: #0b0f0d;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 16px;
-  padding: clamp(1.75rem, 4vw, 3rem);
-  max-width: 780px;
+  padding: clamp(2rem, 4.5vw, 3.25rem);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 #rescue .rescue-kicker {
   display: block;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.55);
-  margin-bottom: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 0.85rem;
   text-transform: uppercase;
 }
 
@@ -372,8 +378,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.85rem 1.75rem;
-  border-radius: 999px;
+  padding: 0.85rem 1.85rem;
+  border-radius: 999px !important;
   background: #ffffff;
   color: #0b0f0d;
   font-weight: 700;
@@ -386,7 +392,7 @@
   margin-top: 1.25rem;
   font-size: 0.82rem;
   font-style: italic;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.45);
 }
 
 .sr-only {
@@ -664,14 +670,14 @@
 
 <section id="rescue" class="container-dark noise-bg">
   <div class="inner">
-    <span class="eyebrow">// Rescue &amp; Repair</span>
+    <span class="eyebrow">AI &amp; DIY Rescue</span>
     <h2 class="section-title">Built it with AI. Now stuck?</h2>
     <p class="section-sub">AI and DIY tools are great for getting a draft off the ground—right up until DNS breaks, forms stop sending, mobile layouts collapse, or Google won't index a single page. We step in and sort the messy bits.</p>
     <div class="rescue-card">
-      <span class="rescue-kicker">DIY &amp; AI Rescue</span>
-      <p class="rescue-display">Fixed.</p>
+      <span class="rescue-kicker">One-Off Repair &amp; Launch</span>
+      <p class="rescue-display">From £50</p>
       <p class="rescue-copy">Broken layouts, missing SEO foundations, DNS &amp; email tangles, and slow builds—cleaned up and wired properly without forcing a full rebuild.</p>
-      <a href="#contact-form" class="rescue-cta">Fix My Site</a>
+      <a href="#contact-form" class="rescue-cta">Get My Site Sorted</a>
       <span class="rescue-note">Straight answer on whether it's worth fixing or rebuilding.</span>
     </div>
   </div>
