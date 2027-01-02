@@ -12,11 +12,13 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap"></noscript>
 <link rel="stylesheet" href="css/style.css">
 <style>
-/* Full-screen desktop framing + dark editorial header */
+/* Full-screen desktop framing + seamless dark header over hero */
 .top-bar {
-  background: var(--black) !important;
+  background: transparent !important;
   color: var(--white) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: none !important;
+  position: relative;
+  z-index: 20;
 }
 
 .top-bar-inner,
@@ -66,12 +68,13 @@
   max-width: min(1560px, 94vw) !important;
 }
 
-/* Editorial Hero inspired by reference spacing & hierarchy */
+/* Editorial Hero — left-aligned, seamless with header */
 .hero-editorial {
-  min-height: calc(100vh - 74px);
+  min-height: 100vh;
+  margin-top: -74px;
   display: flex;
   align-items: stretch;
-  padding-top: clamp(56px, 8vh, 110px) !important;
+  padding-top: calc(74px + clamp(56px, 8vh, 110px)) !important;
   padding-bottom: clamp(48px, 6vh, 84px) !important;
 }
 
@@ -84,9 +87,24 @@
 
 .hero-top-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 1fr !important;
   gap: 24px;
   align-items: start;
+}
+
+.hero-statement-col {
+  grid-column: 1 / -1 !important;
+  max-width: 920px;
+}
+
+.hero-kicker {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 18px;
 }
 
 .hero-statement {
@@ -96,7 +114,7 @@
   letter-spacing: -0.03em;
   color: var(--white);
   margin: 0;
-  max-width: 19ch;
+  max-width: 22ch;
 }
 
 .hero-actions {
@@ -127,7 +145,7 @@
   font-size: 0.98rem;
   line-height: 1.65;
   color: rgba(255, 255, 255, 0.72);
-  max-width: 44ch;
+  max-width: 48ch;
   margin: 0;
 }
 
@@ -157,14 +175,6 @@
 }
 
 @media (min-width: 900px) {
-  .hero-top-grid {
-    grid-template-columns: 1fr 1.15fr;
-  }
-
-  .hero-statement-col {
-    grid-column: 2;
-  }
-
   .hero-bottom-grid {
     grid-template-columns: 1fr 1.15fr;
     gap: 32px;
@@ -793,6 +803,7 @@ footer .footer-bottom-right a {
   <div class="inner">
     <div class="hero-top-grid">
       <div class="hero-statement-col">
+        <span class="hero-kicker">Hand-Coded Websites &amp; Technical Setup · Bournemouth, Christchurch &amp; Poole</span>
         <h1 class="hero-statement">Dhoop makes local websites easy to trust.</h1>
         <div class="hero-actions">
           <a href="#contact-form" class="btn btn-primary magnetic-btn">Start a conversation</a>
@@ -801,7 +812,7 @@ footer .footer-bottom-right a {
       </div>
     </div>
     <div class="hero-bottom-grid">
-      <p class="hero-subcopy">Hand-coded sites built for Bournemouth, Christchurch, and Poole—with DNS, hosting, email, and search foundations wired cleanly from day one.</p>
+      <p class="hero-subcopy">Hand-coded sites built for Bournemouth, Christchurch, and Poole—with DNS, hosting, email, local SEO, and search foundations wired cleanly from day one.</p>
       <div class="hero-meta-row">
         <div class="hero-meta-item">
           <span class="hero-meta-num">100</span>
