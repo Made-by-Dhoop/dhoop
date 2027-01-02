@@ -12,13 +12,22 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap"></noscript>
 <link rel="stylesheet" href="css/style.css">
 <style>
-/* Full-screen desktop framing + seamless dark header over hero */
+/* Match off-black surface across header and hero with zero top gap */
+body {
+  padding-top: 0 !important;
+  background-color: #0b0f0d !important;
+}
+
 .top-bar {
-  background: transparent !important;
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(11, 15, 13, 0.92) !important;
+  backdrop-filter: blur(8px);
   color: var(--white) !important;
   border-bottom: none !important;
-  position: relative;
-  z-index: 20;
+  z-index: 1000;
 }
 
 .top-bar-inner,
@@ -55,7 +64,7 @@
 }
 
 .mobile-menu-overlay {
-  background: var(--black) !important;
+  background: #0b0f0d !important;
 }
 
 .mobile-menu-links li a,
@@ -63,38 +72,33 @@
   color: var(--white) !important;
 }
 
+/* Keep hero and lower sections aligned to the same container width & padding */
 .inner,
 .form-layout {
-  max-width: min(1560px, 94vw) !important;
+  max-width: min(1440px, 94vw) !important;
 }
 
-/* Editorial Hero — left-aligned, seamless with header */
+/* Editorial Hero — visible above the fold on load */
 .hero-editorial {
-  min-height: 100vh;
-  margin-top: -74px;
-  display: flex;
-  align-items: stretch;
-  padding-top: calc(74px + clamp(56px, 8vh, 110px)) !important;
-  padding-bottom: clamp(48px, 6vh, 84px) !important;
+  background: #0b0f0d !important;
+  min-height: auto !important;
+  margin-top: 0 !important;
+  padding-top: 124px !important;
+  padding-bottom: 72px !important;
 }
 
 .hero-editorial .inner {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: clamp(56px, 12vh, 140px);
+  gap: 44px;
 }
 
 .hero-top-grid {
-  display: grid;
-  grid-template-columns: 1fr !important;
-  gap: 24px;
-  align-items: start;
+  display: block;
 }
 
 .hero-statement-col {
-  grid-column: 1 / -1 !important;
-  max-width: 920px;
+  max-width: 980px;
 }
 
 .hero-kicker {
@@ -104,24 +108,24 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.55);
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .hero-statement {
-  font-size: clamp(2.1rem, 4.1vw, 3.85rem);
-  font-weight: 500;
+  font-size: clamp(2.1rem, 4vw, 3.6rem);
+  font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.03em;
   color: var(--white);
   margin: 0;
-  max-width: 22ch;
+  max-width: 24ch;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-  margin-top: 28px;
+  margin-top: 24px;
 }
 
 .hero-actions .btn {
@@ -135,24 +139,23 @@
 .hero-bottom-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 28px;
-  align-items: end;
-  padding-top: 28px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  gap: 24px;
+  align-items: center;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .hero-subcopy {
-  font-size: 0.98rem;
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.72);
-  max-width: 48ch;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.78);
   margin: 0;
 }
 
 .hero-meta-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 28px 44px;
+  gap: 24px 48px;
 }
 
 .hero-meta-item {
@@ -162,32 +165,39 @@
 }
 
 .hero-meta-num {
-  font-size: 1.45rem;
-  font-weight: 600;
+  font-size: 1.5rem;
+  font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--white);
+  color: var(--green);
   line-height: 1.1;
 }
 
 .hero-meta-label {
   font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.62);
 }
 
 @media (min-width: 900px) {
   .hero-bottom-grid {
-    grid-template-columns: 1fr 1.15fr;
-    gap: 32px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 40px;
   }
+}
 
-  .hero-subcopy {
-    grid-column: 1;
-  }
+/* Case study image framing */
+#work .project-img-wrap {
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+  max-height: 540px;
+  background: #0d1310;
+}
 
-  .hero-meta-row {
-    grid-column: 2;
-    justify-content: space-between;
-  }
+#work .project-img-wrap img,
+#work .project-img-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover !important;
+  object-position: top center !important;
 }
 
 /* Unified footer typography & layout */
