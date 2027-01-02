@@ -12,7 +12,13 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap"></noscript>
 <link rel="stylesheet" href="css/style.css">
 <style>
-/* Full-screen desktop framing (logo left, nav anchored at 50%) */
+/* Full-screen desktop framing + dark editorial header */
+.top-bar {
+  background: var(--black) !important;
+  color: var(--white) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
 .top-bar-inner,
 .footer-inner {
   max-width: none !important;
@@ -20,28 +26,157 @@
   position: relative;
 }
 
+.top-bar .logo {
+  color: var(--white) !important;
+}
+
+.top-bar .logo .dot {
+  background: var(--green) !important;
+}
+
+.top-bar .nav-desktop {
+  margin-left: auto;
+  justify-content: flex-end;
+  gap: 36px;
+}
+
+.top-bar .nav-desktop a {
+  color: var(--white) !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  font-size: 0.92rem !important;
+}
+
+.top-bar .nav-toggle span {
+  background: var(--white) !important;
+}
+
+.mobile-menu-overlay {
+  background: var(--black) !important;
+}
+
+.mobile-menu-links li a,
+.mobile-menu-footer {
+  color: var(--white) !important;
+}
+
 .inner,
 .form-layout {
   max-width: min(1560px, 94vw) !important;
 }
 
+/* Editorial Hero inspired by reference spacing & hierarchy */
+.hero-editorial {
+  min-height: calc(100vh - 74px);
+  display: flex;
+  align-items: stretch;
+  padding-top: clamp(56px, 8vh, 110px) !important;
+  padding-bottom: clamp(48px, 6vh, 84px) !important;
+}
+
+.hero-editorial .inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(56px, 12vh, 140px);
+}
+
+.hero-top-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.hero-statement {
+  font-size: clamp(2.1rem, 4.1vw, 3.85rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  margin: 0;
+  max-width: 19ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.hero-actions .btn {
+  padding: 14px 24px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+.hero-bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: end;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hero-subcopy {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 44ch;
+  margin: 0;
+}
+
+.hero-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px 44px;
+}
+
+.hero-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hero-meta-num {
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  line-height: 1.1;
+}
+
+.hero-meta-label {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
 @media (min-width: 900px) {
-  .top-bar-inner {
-    display: block !important;
-    min-height: 36px;
+  .hero-top-grid {
+    grid-template-columns: 1fr 1.15fr;
   }
 
-  .top-bar-inner .logo {
-    position: relative;
-    z-index: 2;
+  .hero-statement-col {
+    grid-column: 2;
   }
 
-  .top-bar-inner .nav-desktop {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translateY(-50%);
-    gap: 36px;
+  .hero-bottom-grid {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 32px;
+  }
+
+  .hero-subcopy {
+    grid-column: 1;
+  }
+
+  .hero-meta-row {
+    grid-column: 2;
+    justify-content: space-between;
   }
 }
 
@@ -66,7 +201,7 @@ footer .footer-top-row {
   display: flex !important;
   flex-direction: column !important;
   align-items: flex-start !important;
-  gap: 18px !important;
+  gap: 14px !important;
   min-height: 0 !important;
 }
 
@@ -87,9 +222,10 @@ footer .footer-social-col {
 }
 
 footer .footer-social-links {
-  flex-direction: row !important;
-  flex-wrap: wrap !important;
-  gap: 24px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 6px !important;
 }
 
 footer .footer-social-links li a {
@@ -653,19 +789,33 @@ footer .footer-bottom-right a {
   <div class="mobile-menu-footer"><span>MADEBYDHOOP.CO.UK</span><span>BOURNEMOUTH, UK</span></div>
 </div>
 <main>
-<section class="container-dark noise-bg">
+<section class="container-dark noise-bg hero-editorial">
   <div class="inner">
-    <span class="eyebrow">// Web Design &amp; Technical Setup · Bournemouth &amp; UK</span>
-    <h1>Fast, hand-coded websites built properly from day one.</h1>
-    <p class="sub">Clean sites without bloated templates or WordPress—with domain, hosting, email, and search visibility sorted so your website just works.</p>
-    <div class="cta-group">
-      <a href="#contact-form" class="btn btn-primary magnetic-btn">Start a Conversation</a>
-      <a href="#work" class="btn btn-secondary magnetic-btn">View Recent Work</a>
+    <div class="hero-top-grid">
+      <div class="hero-statement-col">
+        <h1 class="hero-statement">Dhoop makes local websites easy to trust.</h1>
+        <div class="hero-actions">
+          <a href="#contact-form" class="btn btn-primary magnetic-btn">Start a conversation</a>
+          <a href="#work" class="btn btn-secondary magnetic-btn">Selected work</a>
+        </div>
+      </div>
     </div>
-    <div class="metrics-grid">
-      <div class="metric-card"><span class="num">100</span><span class="label">Lighthouse</span></div>
-      <div class="metric-card"><span class="num">&lt;1.5s</span><span class="label">Load Speed</span></div>
-      <div class="metric-card"><span class="num">0</span><span class="label">Bloat / Plugins</span></div>
+    <div class="hero-bottom-grid">
+      <p class="hero-subcopy">Hand-coded sites built for Bournemouth, Christchurch, and Poole—with DNS, hosting, email, and search foundations wired cleanly from day one.</p>
+      <div class="hero-meta-row">
+        <div class="hero-meta-item">
+          <span class="hero-meta-num">100</span>
+          <span class="hero-meta-label">Lighthouse score</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-num">&lt;1.5s</span>
+          <span class="hero-meta-label">Load speed</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-num">0</span>
+          <span class="hero-meta-label">WordPress plugins</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
