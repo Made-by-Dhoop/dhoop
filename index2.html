@@ -223,29 +223,46 @@ section.hero-editorial .inner {
   }
 }
 
-/* Case study viewports: shifted down slightly so top nav/header stays visible */
+/* Case study viewports: flush top edge (no translateY gap) */
 #work .project-img-wrap {
   height: auto !important;
   aspect-ratio: 16 / 9;
   max-height: 480px;
-  background: #0d1310;
+  background: transparent;
   overflow: hidden;
 }
 
 #work .project-img-wrap img,
 #work .project-img-wrap video {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover !important;
-  object-position: center 15% !important;
-  transform: translateY(2%) scale(1.02) !important;
+  object-position: top center !important;
+  transform: none !important;
 }
 
-/* Unified footer typography & layout */
+/* Footer + green reveal band */
 footer {
-  background: var(--white, #ffffff);
-  color: var(--black, #0b0f0d);
+  position: relative;
+  background: #00f5a0;
+  color: #0b0f0d;
   padding: 56px 0 36px;
+  overflow: hidden;
+}
+
+footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 245, 160, 0.96) 0%, rgba(0, 198, 128, 1) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+footer .footer-inner {
+  position: relative;
+  z-index: 1;
 }
 
 footer,
@@ -257,7 +274,7 @@ footer * {
 footer .logo {
   font-weight: 800 !important;
   margin-bottom: 12px !important;
-  color: var(--black, #0b0f0d);
+  color: #0b0f0d;
 }
 
 footer .footer-inner {
@@ -282,7 +299,7 @@ footer .footer-brand-col {
 footer .footer-tagline {
   font-size: 0.9rem !important;
   line-height: 1.55 !important;
-  color: var(--black, #0b0f0d) !important;
+  color: #0b0f0d !important;
   max-width: 440px !important;
 }
 
@@ -305,7 +322,7 @@ footer .footer-social-links li a {
   font-size: 0.85rem !important;
   text-transform: none !important;
   letter-spacing: 0 !important;
-  color: var(--black, #0b0f0d);
+  color: #0b0f0d;
   text-decoration: none;
 }
 
@@ -317,9 +334,9 @@ footer .footer-bottom-row {
   font-size: 0.82rem !important;
   text-transform: none !important;
   letter-spacing: 0 !important;
-  color: var(--black, #0b0f0d) !important;
+  color: #0b0f0d !important;
   padding-top: 16px !important;
-  border-top: 1px solid rgba(11, 15, 13, 0.12);
+  border-top: 1px solid rgba(11, 15, 13, 0.18);
 }
 
 footer .footer-bottom-info {
@@ -342,7 +359,7 @@ footer .footer-bottom-right {
 }
 
 footer .footer-bottom-right a {
-  color: var(--black, #0b0f0d) !important;
+  color: #0b0f0d !important;
   text-decoration: none;
 }
 
