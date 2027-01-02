@@ -65,13 +65,13 @@
 }
 
 /* Comparison Table */
-.compare-wrap {
+#compare .compare-wrap {
   margin-top: 2.5rem;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
 
-.compare-table {
+#compare .compare-table {
   width: 100%;
   min-width: 580px;
   border-collapse: separate;
@@ -148,6 +148,8 @@
   font-size: 0.8rem;
   font-weight: 700;
   line-height: 1;
+  flex-shrink: 0;
+  overflow: hidden;
 }
 
 .cmp-yes {
@@ -163,6 +165,91 @@
 .cmp-mid {
   background: rgba(255, 255, 255, 0.14);
   color: rgba(255, 255, 255, 0.7);
+}
+
+/* Mobile-friendly comparison cards */
+@media (max-width: 768px) {
+  .sticky-clock {
+    display: none !important;
+  }
+
+  #compare .compare-wrap {
+    margin-top: 2rem;
+    overflow-x: clip;
+  }
+
+  #compare .compare-table,
+  #compare .compare-table thead,
+  #compare .compare-table tbody,
+  #compare .compare-table tr,
+  #compare .compare-table th,
+  #compare .compare-table td {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  #compare .compare-table thead {
+    display: none;
+  }
+
+  #compare .compare-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  #compare .compare-table tbody th[scope="row"] {
+    grid-column: 1 / -1;
+    padding: 0 0 0.7rem;
+    margin-bottom: 0.15rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+
+  #compare .compare-table tbody td {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.55rem 0.35rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.72rem;
+  }
+
+  #compare .compare-table tbody td.compare-highlight {
+    background: rgba(0, 200, 125, 0.1);
+    border-color: #2ed591;
+    border-radius: 8px;
+  }
+
+  #compare .compare-table tbody td:nth-of-type(1)::before {
+    content: "Dhoop";
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    color: #2ed591;
+  }
+
+  #compare .compare-table tbody td:nth-of-type(2)::before {
+    content: "WordPress";
+    font-family: 'JetBrains Mono', monospace;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  #compare .compare-table tbody td:nth-of-type(3)::before {
+    content: "DIY Tools";
+    font-family: 'JetBrains Mono', monospace;
+    color: rgba(255, 255, 255, 0.65);
+  }
 }
 
 /* Pricing Section */
@@ -678,7 +765,7 @@
       <p class="rescue-display">From £50</p>
       <p class="rescue-copy">Broken layouts, missing SEO foundations, DNS &amp; email tangles, and slow builds—cleaned up and wired properly without forcing a full rebuild.</p>
       <a href="#contact-form" class="rescue-cta">Get My Site Sorted</a>
-      <span class="rescue-note">Straight answer on whether it's worth fixing or rebuilding.</span>
+      <span class="rescue-note">No upsell—if it's cheaper to rebuild, I'll tell you.</span>
     </div>
   </div>
 </section>
@@ -687,7 +774,7 @@
   <div class="inner">
     <span class="eyebrow">// FAQ</span>
     <h2 class="section-title">Frequently Asked Questions</h2>
-    <p class="section-sub">No upsell—if it's cheaper to rebuild, I'll tell you.</p>
+    <p class="section-sub">Straight answers about hand-coded builds, launch setup, and local search.</p>
     <details class="faq-item" open><summary>What does Dhoop actually focus on?</summary><div class="faq-answer">Fast, hand-coded websites and technical launch setup—domains, DNS, hosting, email, SSL, and search foundations—with optional automation where it genuinely reduces admin.</div></details>
     <details class="faq-item"><summary>Can you help if I already have a website?</summary><div class="faq-answer">Yes. We can audit an existing site, fix technical issues, improve speed and search foundations, or migrate it to cleaner hosting without forcing a full rebuild.</div></details>
     <details class="faq-item"><summary>Can you put an AI-built website online?</summary><div class="faq-answer">Yes. We can handle domain and DNS records, hosting, SSL, business email setup, Search Console verification, and code checks before launch.</div></details>
