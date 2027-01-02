@@ -12,6 +12,58 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap"></noscript>
 <link rel="stylesheet" href="css/style.css">
 <style>
+/* How We Work / Standards alignment */
+#standards .eyebrow {
+  color: #007A4D;
+}
+
+#standards .care-box {
+  background: #f5f7f6;
+  border: 1px solid rgba(15, 23, 20, 0.12);
+  border-radius: 16px;
+  padding: clamp(1.75rem, 4vw, 3rem);
+}
+
+#standards .fit-list--light {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1.25rem;
+}
+
+#standards .fit-item--light {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.95rem 1.1rem;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 20, 0.08);
+  border-radius: 10px;
+}
+
+#standards .fit-num--light {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #007A4D;
+  flex-shrink: 0;
+  letter-spacing: 0.04em;
+}
+
+#standards .fit-text--light {
+  font-weight: 600;
+  color: #111815;
+  line-height: 1.35;
+}
+
+@media (max-width: 720px) {
+  #standards .fit-list--light {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Comparison Table */
 .compare-wrap {
   margin-top: 2.5rem;
@@ -111,6 +163,171 @@
 .cmp-mid {
   background: rgba(255, 255, 255, 0.14);
   color: rgba(255, 255, 255, 0.7);
+}
+
+/* Pricing Section */
+#pricing .eyebrow {
+  color: #007A4D;
+}
+
+#pricing .pricing-muted {
+  color: #7b8480;
+  font-weight: 700;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.5rem;
+  margin-top: 2.25rem;
+  align-items: stretch;
+}
+
+.pricing-card {
+  border-radius: 16px;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pricing-card--dark {
+  background: #0d1310;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.pricing-card--light {
+  background: #f5f7f6;
+  color: #111815;
+  border: 1px solid rgba(15, 23, 20, 0.12);
+}
+
+.pricing-card h3 {
+  font-size: 1.35rem;
+  margin: 0 0 0.5rem;
+}
+
+.pricing-card .pricing-desc {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin: 0 0 1.75rem;
+  opacity: 0.82;
+}
+
+.pricing-amount-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  margin-bottom: 1.75rem;
+}
+
+.pricing-price {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.pricing-term {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  opacity: 0.72;
+}
+
+.pricing-list {
+  list-style: none;
+  margin: 0 0 2.25rem;
+  padding: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.pricing-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  font-size: 0.94rem;
+  line-height: 1.4;
+}
+
+.pricing-check {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  color: #2ed591;
+  flex-shrink: 0;
+}
+
+.pricing-card--light .pricing-check {
+  color: #007A4D;
+}
+
+.pricing-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: auto;
+}
+
+.pricing-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.pricing-cta--accent {
+  background: #2ed591;
+  color: #062119;
+}
+
+.pricing-cta--dark {
+  background: #111815;
+  color: #ffffff;
+}
+
+.pricing-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.pricing-trust-box {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 20, 0.12);
+  border-radius: 14px;
+  padding: 1.35rem 1.5rem;
+}
+
+.pricing-trust-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  color: #111815;
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+
+.pricing-trust-box p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(17, 24, 21, 0.75);
+  line-height: 1.5;
+}
+
+@media (max-width: 860px) {
+  .pricing-grid,
+  .pricing-trust-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .sr-only {
@@ -244,16 +461,16 @@
 <section id="standards" class="container-light">
   <div class="inner">
     <div class="care-box">
-      <span class="eyebrow" style="color:#007A4D!important">// How We Work</span>
-      <h2>Proper foundations over constant maintenance.</h2>
-      <p>A fast site only helps if the DNS, hosting, email, and indexing underneath it are wired cleanly. Whether you are starting fresh or fixing an existing build, we keep the stack straightforward.</p>
+      <span class="eyebrow">// How We Work</span>
+      <h2 class="section-title">Proper foundations over constant maintenance.</h2>
+      <p class="section-sub">A fast site only helps if the DNS, hosting, email, and indexing underneath it are wired cleanly. Whether you are starting fresh or fixing an existing build, we keep the stack straightforward.</p>
       <ul class="fit-list--light">
-        <li class="fit-item--light"><span class="fit-num--light">01</span><span>Hand-Coded Website Design &amp; Development</span></li>
-        <li class="fit-item--light"><span class="fit-num--light">02</span><span>Domain, DNS &amp; Hosting Setup</span></li>
-        <li class="fit-item--light"><span class="fit-num--light">03</span><span>Business Email Configuration</span></li>
-        <li class="fit-item--light"><span class="fit-num--light">04</span><span>Indexing, Schema &amp; Local Search Basics</span></li>
-        <li class="fit-item--light"><span class="fit-num--light">05</span><span>Ongoing Updates &amp; Support</span></li>
-        <li class="fit-item--light"><span class="fit-num--light">06</span><span>Targeted Automation Add-Ons</span></li>
+        <li class="fit-item--light"><span class="fit-num--light">01</span><span class="fit-text--light">Hand-Coded Website Design &amp; Development</span></li>
+        <li class="fit-item--light"><span class="fit-num--light">02</span><span class="fit-text--light">Domain, DNS &amp; Hosting Setup</span></li>
+        <li class="fit-item--light"><span class="fit-num--light">03</span><span class="fit-text--light">Business Email Configuration</span></li>
+        <li class="fit-item--light"><span class="fit-num--light">04</span><span class="fit-text--light">Indexing, Schema &amp; Local Search Basics</span></li>
+        <li class="fit-item--light"><span class="fit-num--light">05</span><span class="fit-text--light">Ongoing Updates &amp; Support</span></li>
+        <li class="fit-item--light"><span class="fit-num--light">06</span><span class="fit-text--light">Targeted Automation Add-Ons</span></li>
       </ul>
     </div>
   </div>
@@ -320,6 +537,68 @@
           </tr>
         </tbody>
       </table>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="container-light">
+  <div class="inner">
+    <span class="eyebrow">// Pricing</span>
+    <h2 class="section-title">Transparent pricing.<br><span class="pricing-muted">No surprises.</span></h2>
+
+    <div class="pricing-grid">
+      <div class="pricing-card pricing-card--dark">
+        <div>
+          <h3>Hand-Coded Site + Monthly Care</h3>
+          <p class="pricing-desc">Everything sorted properly from day one—fast build, domain, hosting, and ongoing maintenance without WordPress headaches.</p>
+          <div class="pricing-amount-row">
+            <span class="pricing-price">£50</span>
+            <span class="pricing-term">setup + monthly plan</span>
+          </div>
+          <ul class="pricing-list">
+            <li><span class="pricing-check">✓</span><span>Bespoke hand-coded HTML &amp; CSS build</span></li>
+            <li><span class="pricing-check">✓</span><span>Domain, DNS, SSL &amp; business email setup</span></li>
+            <li><span class="pricing-check">✓</span><span>Local SEO &amp; Google Business Profile alignment</span></li>
+            <li><span class="pricing-check">✓</span><span>Hosting, security checks &amp; practical updates</span></li>
+            <li><span class="pricing-check">✓</span><span>Zero plugins to update or break</span></li>
+          </ul>
+        </div>
+        <div class="pricing-footer-row">
+          <a href="#contact-form" class="pricing-cta pricing-cta--accent">Start a Conversation</a>
+        </div>
+      </div>
+
+      <div class="pricing-card pricing-card--light">
+        <div>
+          <h3>Technical Setup &amp; Launch</h3>
+          <p class="pricing-desc">Already have a site, or built one with AI? We handle the behind-the-scenes wiring to get it properly online.</p>
+          <div class="pricing-amount-row">
+            <span class="pricing-price">Fixed quote</span>
+            <span class="pricing-term">one-time setup</span>
+          </div>
+          <ul class="pricing-list">
+            <li><span class="pricing-check">✓</span><span>Domain &amp; DNS configuration</span></li>
+            <li><span class="pricing-check">✓</span><span>Hosting &amp; SSL setup</span></li>
+            <li><span class="pricing-check">✓</span><span>Business email records</span></li>
+            <li><span class="pricing-check">✓</span><span>Search Console &amp; sitemap submission</span></li>
+            <li><span class="pricing-check">✓</span><span>Speed &amp; code sanity check</span></li>
+          </ul>
+        </div>
+        <div class="pricing-footer-row">
+          <a href="#contact-form" class="pricing-cta pricing-cta--dark">Get a Quote</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pricing-trust-grid">
+      <div class="pricing-trust-box">
+        <h3 class="pricing-trust-title"><span class="pricing-check">✓</span><span>You own everything</span></h3>
+        <p>No lock-ins. Your domain, code, and content stay yours.</p>
+      </div>
+      <div class="pricing-trust-box">
+        <h3 class="pricing-trust-title"><span class="pricing-check">✓</span><span>No surprise bills</span></h3>
+        <p>Third-party domain or hosting costs are explained upfront before anything starts.</p>
+      </div>
     </div>
   </div>
 </section>
