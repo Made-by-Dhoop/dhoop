@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhoop | Hand-Coded Websites &amp; Technical Setup · Bournemouth</title>
+<meta name="description" content="Fast, hand-coded websites built properly from day one. Domain, DNS, hosting, email and search visibility setup across Bournemouth, Christchurch and Poole.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap"></noscript>
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* Full-screen desktop framing (logo left, nav & footer links anchored at 50%) */
+.top-bar-inner,
+.footer-inner {
+  max-width: none !important;
+  width: 100% !important;
+  position: relative;
+}
+
+.inner,
+.form-layout {
+  max-width: min(1560px, 94vw) !important;
+}
+
+@media (min-width: 900px) {
+  .top-bar-inner {
+    display: block !important;
+    min-height: 36px;
+  }
+
+  .top-bar-inner .logo {
+    position: relative;
+    z-index: 2;
+  }
+
+  .top-bar-inner .nav-desktop {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    gap: 36px;
+  }
+
+  .footer-top-row {
+    position: relative;
+    display: block !important;
+    min-height: 110px;
+  }
+
+  .footer-brand-col {
+    max-width: 420px;
+  }
+
+  .footer-social-col {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    text-align: left !important;
+  }
+}
+
+/* How We Work / Standards alignment */
+#standards .eyebrow {
+  color: #007A4D;
+}
+
+#standards .care-box {
+  background: #f5f7f6;
+  border: 1px solid rgba(15, 23, 20, 0.12);
+  padding: clamp(1.75rem, 4vw, 3rem);
+}
+
+#standards .fit-list--light {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1.25rem;
+}
+
+#standards .fit-item--light {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.95rem 1.1rem;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 20, 0.08);
+}
+
+#standards .fit-num--light {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #007A4D;
+  flex-shrink: 0;
+  letter-spacing: 0.04em;
+}
+
+#standards .fit-text--light {
+  font-weight: 600;
+  color: #111815;
+  line-height: 1.35;
+}
+
+@media (max-width: 720px) {
+  #standards .fit-list--light {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Comparison Table */
+#compare .compare-wrap {
+  margin-top: 2.5rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+#compare .compare-table {
+  width: 100%;
+  min-width: 580px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.95rem;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 1.1rem 1rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  vertical-align: middle;
+}
+
+.compare-table thead th {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #fff;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.compare-table thead th small {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.55);
+  margin-top: 0.25rem;
+}
+
+.compare-table tbody th {
+  text-align: left;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  padding-left: 0;
+}
+
+.compare-table tbody tr:last-child th,
+.compare-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Highlighted Dhoop column */
+.compare-table .compare-highlight {
+  background: rgba(0, 245, 160, 0.06);
+  border-left: 1.5px solid #00F5A0;
+  border-right: 1.5px solid #00F5A0;
+}
+
+.compare-table thead .compare-highlight {
+  border-top: 1.5px solid #00F5A0;
+}
+
+.compare-table tbody tr:last-child .compare-highlight {
+  border-bottom: 1.5px solid #00F5A0;
+}
+
+/* Status icons */
+.cmp-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.cmp-yes {
+  background: #00F5A0;
+  color: #062119;
+}
+
+.cmp-no {
+  background: #e86b2c;
+  color: #fff;
+}
+
+.cmp-mid {
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Mobile-friendly comparison cards */
+@media (max-width: 768px) {
+  .sticky-clock {
+    display: none !important;
+  }
+
+  #compare .compare-wrap {
+    margin-top: 2rem;
+    overflow-x: clip;
+  }
+
+  #compare .compare-table,
+  #compare .compare-table thead,
+  #compare .compare-table tbody,
+  #compare .compare-table tr,
+  #compare .compare-table th,
+  #compare .compare-table td {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  #compare .compare-table thead {
+    display: none;
+  }
+
+  #compare .compare-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  #compare .compare-table tbody th[scope="row"] {
+    grid-column: 1 / -1;
+    padding: 0 0 0.7rem;
+    margin-bottom: 0.15rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+
+  #compare .compare-table tbody td {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.55rem 0.35rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+    font-size: 0.72rem;
+  }
+
+  #compare .compare-table tbody td.compare-highlight {
+    background: rgba(0, 245, 160, 0.1);
+    border-color: #00F5A0;
+  }
+
+  #compare .compare-table tbody td:nth-of-type(1)::before {
+    content: "Dhoop";
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    color: #00F5A0;
+  }
+
+  #compare .compare-table tbody td:nth-of-type(2)::before {
+    content: "WordPress";
+    font-family: 'JetBrains Mono', monospace;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  #compare .compare-table tbody td:nth-of-type(3)::before {
+    content: "DIY Tools";
+    font-family: 'JetBrains Mono', monospace;
+    color: rgba(255, 255, 255, 0.65);
+  }
+}
+
+/* Pricing Section */
+#pricing .eyebrow {
+  color: #007A4D;
+}
+
+#pricing .pricing-muted {
+  color: #7b8480;
+  font-weight: 700;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.5rem;
+  margin-top: 2.25rem;
+  align-items: stretch;
+}
+
+.pricing-card {
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pricing-card--dark {
+  background: #0d1310;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.pricing-card--light {
+  background: #f5f7f6;
+  color: #111815;
+  border: 1px solid rgba(15, 23, 20, 0.12);
+}
+
+.pricing-card h3 {
+  font-size: 1.35rem;
+  margin: 0 0 0.5rem;
+}
+
+.pricing-card .pricing-desc {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin: 0 0 1.75rem;
+  opacity: 0.82;
+}
+
+.pricing-amount-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  margin-bottom: 1.75rem;
+}
+
+.pricing-price {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.pricing-term {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  opacity: 0.72;
+}
+
+.pricing-list {
+  list-style: none;
+  margin: 0 0 2.25rem;
+  padding: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.pricing-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  font-size: 0.94rem;
+  line-height: 1.4;
+}
+
+.pricing-check {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  color: #00F5A0;
+  flex-shrink: 0;
+}
+
+.pricing-card--light .pricing-check {
+  color: #007A4D;
+}
+
+.pricing-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: auto;
+}
+
+.pricing-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.5rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.pricing-cta--accent {
+  background: #00F5A0;
+  color: #062119;
+}
+
+.pricing-cta--dark {
+  background: #111815;
+  color: #ffffff;
+}
+
+.pricing-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.pricing-trust-box {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 20, 0.12);
+  padding: 1.35rem 1.5rem;
+}
+
+.pricing-trust-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  color: #111815;
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+
+.pricing-trust-box p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(17, 24, 21, 0.75);
+  line-height: 1.5;
+}
+
+@media (max-width: 860px) {
+  .pricing-grid,
+  .pricing-trust-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Rescue / AI & DIY Repair Spotlight */
+#rescue .eyebrow {
+  color: rgba(255, 255, 255, 0.45) !important;
+  letter-spacing: 0.1em;
+}
+
+#rescue .rescue-card {
+  margin-top: 2.25rem;
+  background: #0b0f0d;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: clamp(2rem, 4.5vw, 3.25rem);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#rescue .rescue-kicker {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 0.85rem;
+  text-transform: uppercase;
+}
+
+#rescue .rescue-display {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  line-height: 1.05;
+  margin: 0 0 1rem;
+}
+
+#rescue .rescue-copy {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 60ch;
+  margin: 0 0 1.75rem;
+}
+
+#rescue .rescue-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.85rem;
+  background: #ffffff;
+  color: #0b0f0d;
+  font-weight: 700;
+  font-size: 0.94rem;
+  text-decoration: none;
+}
+
+#rescue .rescue-note {
+  display: block;
+  margin-top: 1.25rem;
+  font-size: 0.82rem;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"ProfessionalService",
+  "name":"Dhoop",
+  "url":"https://www.madebydhoop.co.uk",
+  "description":"Fast, hand-coded websites and technical launch setup for UK businesses, covering domains, DNS, hosting, email and search visibility.",
+  "priceRange":"££",
+  "areaServed":[
+    {"@type":"Country","name":"United Kingdom"},
+    {"@type":"AdministrativeArea","name":"Bournemouth"},
+    {"@type":"AdministrativeArea","name":"Poole"},
+    {"@type":"AdministrativeArea","name":"Christchurch"}
+  ]
+}
+</script>
+</head>
+<body>
+<div class="sticky-clock" id="stickyClock" aria-hidden="true">BOURNEMOUTH · --:--:--</div>
+<header class="top-bar">
+  <div class="top-bar-inner">
+    <a href="index.html" class="logo">Dhoop<span class="dot"></span></a>
+    <nav class="nav-desktop" aria-label="Main navigation">
+      <a href="#work">Work</a>
+      <a href="#services">What We Do</a>
+      <a href="about.html">About</a>
+      <a href="#contact-form">Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-menu-overlay" id="mobileMenu">
+  <ul class="mobile-menu-links">
+    <li><a href="#work" class="mobile-link">01. Work</a></li>
+    <li><a href="#services" class="mobile-link">02. What We Do</a></li>
+    <li><a href="about.html" class="mobile-link">03. About</a></li>
+    <li><a href="#contact-form" class="mobile-link">04. Contact</a></li>
+  </ul>
+  <div class="mobile-menu-footer"><span>MADEBYDHOOP.CO.UK</span><span>BOURNEMOUTH, UK</span></div>
+</div>
+<main>
+<section class="container-dark noise-bg">
+  <div class="inner">
+    <span class="eyebrow">// Web Design &amp; Technical Setup · Bournemouth &amp; UK</span>
+    <h1>Fast, hand-coded websites built properly from day one.</h1>
+    <p class="sub">Clean sites without bloated templates or WordPress—with domain, hosting, email, and search visibility sorted so your website just works.</p>
+    <div class="cta-group">
+      <a href="#contact-form" class="btn btn-primary magnetic-btn">Start a Conversation</a>
+      <a href="#work" class="btn btn-secondary magnetic-btn">View Recent Work</a>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-card"><span class="num">100</span><span class="label">Lighthouse</span></div>
+      <div class="metric-card"><span class="num">&lt;1.5s</span><span class="label">Load Speed</span></div>
+      <div class="metric-card"><span class="num">0</span><span class="label">Bloat / Plugins</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="work" class="container-light">
+  <div class="inner">
+    <span class="eyebrow">// Portfolio</span>
+    <h2 class="section-title">Selected Projects.</h2>
+    <p class="section-sub">Real work built for speed, clarity and the practical needs of each business.</p>
+    <div class="project-card">
+      <div class="project-img-wrap"><img class="parallax-media" src="https://images.unsplash.com/photo-1584432383613-82c341c2b84d?q=75&amp;w=680&amp;fm=webp" alt="Stomp project preview" loading="lazy"></div>
+      <div class="project-content"><span class="project-tag">Bespoke Web Design</span><h3>Stomp</h3><p>A clean, responsive hand-coded build replacing a sluggish WordPress theme, improving the mobile experience and reducing unnecessary overhead.</p><div class="project-footer-row"><span class="project-stat">100/100 Lighthouse &bull; Sub-1.5s Load</span><a href="https://www.stompdownsouth.com/" target="_blank" rel="noopener" class="project-link">View Live Site &rarr;</a></div></div>
+    </div>
+    <div class="project-card">
+      <div class="project-img-wrap"><img class="parallax-media" src="images/bjorn-screen1.webp" alt="Bjorn and Strand project preview" loading="lazy"></div>
+      <div class="project-content"><span class="project-tag">Performance &amp; SEO</span><h3>Bjorn &amp; Strand</h3><p>A minimalist website structure designed to present professional services clearly, with a lightweight build and search-friendly foundations.</p><div class="project-footer-row"><span class="project-stat">Google Indexed &bull; Zero Plugins</span><a href="https://www.bjornstrand.co.uk/" target="_blank" rel="noopener" class="project-link">View Live Site &rarr;</a></div></div>
+    </div>
+    <div class="project-card">
+      <div class="project-img-wrap"><img class="parallax-media" src="https://raw.githubusercontent.com/Made-by-Dhoop/dhoop/main/images/rd-plumbing-screen1.webp" alt="RD Plumbing project preview" loading="lazy"></div>
+      <div class="project-content"><span class="project-tag">Web Design, Performance &amp; Local SEO</span><h3>RD Plumbing</h3><p>A hand-coded website for a local service business, designed to work well on mobile, explain services clearly and support local search visibility.</p><div class="project-footer-row"><span class="project-stat">Sub-1s Load &bull; Local SEO</span><a href="rd-plumbing.html" class="project-link">View Case Study &rarr;</a></div></div>
+    </div>
+    <div class="project-card">
+      <div class="project-img-wrap"><img class="parallax-media" src="https://raw.githubusercontent.com/Made-by-Dhoop/dhoop/main/images/digital-borders-screen1.webp" alt="Digital Borders project preview" loading="lazy"></div>
+      <div class="project-content"><span class="project-tag">Digital Platform &amp; SEO</span><h3>Digital Borders</h3><p>A lightweight digital platform built around clear structure, fast delivery and straightforward user journeys.</p><div class="project-footer-row"><span class="project-stat">Performance Focused &bull; Zero Plugins</span><a href="https://www.digital-borders.co.uk/" target="_blank" rel="noopener" class="project-link">View Live Site &rarr;</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="container-dark noise-bg">
+  <div class="inner">
+    <span class="eyebrow">// What We Do</span>
+    <h2 class="section-title">Hand-coded builds and solid launch foundations.</h2>
+    <p class="section-sub">Core web design and technical setup first, with search visibility and optional workflow add-ons where they earn their place.</p>
+    <div class="card-grid">
+      <a href="web-design.html" class="card">
+        <span class="card-num">01</span>
+        <h3>Web Design &amp; Development</h3>
+        <p>Fast, bespoke websites built around your business. Clean code, responsive layouts and no unnecessary page builders, plugins or bloat.</p>
+        <span class="card-link">Learn more →</span>
+      </a>
+      <a href="technical-setup.html" class="card">
+        <span class="card-num">02</span>
+        <h3>Website Launch &amp; Technical Setup</h3>
+        <p>Already have a website, or built one using AI? We handle domains, DNS, hosting, business email, SSL and getting it properly online.</p>
+        <span class="card-link">Learn more →</span>
+      </a>
+      <a href="seo-visibility.html" class="card">
+        <span class="card-num">03</span>
+        <h3>Search &amp; Local Visibility</h3>
+        <p>Technical SEO, Google Business Profile alignment, structured data and clear service copy so search engines understand what you do.</p>
+        <span class="card-link">Learn more →</span>
+      </a>
+      <a href="ai-automation.html" class="card">
+        <span class="card-num">04</span>
+        <h3>Workflow Add-Ons (Optional)</h3>
+        <p>Lightweight automation for enquiries and follow-ups—only when it saves real admin time rather than adding complexity.</p>
+        <span class="card-link">Learn more →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="standards" class="container-light">
+  <div class="inner">
+    <div class="care-box">
+      <span class="eyebrow">// How We Work</span>
+      <h2 class="section-title">Proper foundations over constant maintenance.</h2>
+      <p class="section-sub">A fast site only helps if the DNS, hosting, email, and indexing underneath it are wired cleanly. Whether you are starting fresh or fixing an existing build, we keep the stack straightforward.</p>
+      <ul class="fit-list--light">
+        <li class="fit-item--light"><span class="fit-num--light">01</span><span class="fit-text--light">Hand-Coded Website Design &amp; Development</span></li>
+        <li class="fit-item--light"><span class="fit-num--light">02</span><span class="fit-text--light">Domain, DNS &amp; Hosting Setup</span></li>
+        <li class="fit-item--light"><span class="fit-num--light">03</span><span class="fit-text--light">Business Email Configuration</span></li>
+        <li class="fit-item--light"><span class="fit-num--light">04</span><span class="fit-text--light">Indexing, Schema &amp; Local Search Basics</span></li>
+        <li class="fit-item--light"><span class="fit-num--light">05</span><span class="fit-text--light">Ongoing Updates &amp; Support</span></li>
+        <li class="fit-item--light"><span class="fit-num--light">06</span><span class="fit-text--light">Targeted Automation Add-Ons</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="compare" class="container-dark noise-bg">
+  <div class="inner">
+    <span class="eyebrow">// Why Hand-Coded</span>
+    <h2 class="section-title">How it compares.</h2>
+    <p class="section-sub">See how a clean, hand-coded build stacks up against bloated page builders and DIY platforms for a real business.</p>
+
+    <div class="compare-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th scope="col" class="compare-label-col"><span class="sr-only">Feature</span></th>
+            <th scope="col" class="compare-highlight">Dhoop<br><small>Hand-Coded</small></th>
+            <th scope="col">WordPress<br><small>Page Builders</small></th>
+            <th scope="col">DIY Tools<br><small>Wix / Squarespace</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Sub-1.5s load speed out of the box</th>
+            <td class="compare-highlight"><span class="cmp-icon cmp-yes" aria-label="Yes">✓</span></td>
+            <td><span class="cmp-icon cmp-no" aria-label="No">✕</span></td>
+            <td><span class="cmp-icon cmp-mid" aria-label="Partial">–</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Zero plugins to update or break</th>
+            <td class="compare-highlight"><span class="cmp-icon cmp-yes" aria-label="Yes">✓</span></td>
+            <td><span class="cmp-icon cmp-no" aria-label="No">✕</span></td>
+            <td><span class="cmp-icon cmp-yes" aria-label="Yes">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Built for local SEO &amp; AI discovery</th>
+            <td class="compare-highlight"><span class="cmp-icon cmp-yes" aria-label="Yes">✓</span></td>
+            <td><span class="cmp-icon cmp-mid" aria-label="Partial">–</span></td>
+            <td><span class="cmp-icon cmp-mid" aria-label="Partial">–</span></td>
+          </tr>
+          <tr>
+            <th scope="row">No constant security patching</th>
+            <td class="compare-highlight"><span class="cmp-icon cmp-yes" aria-label="Yes">✓</span></td>
+            <td><span class="cmp-icon cmp-no" aria-label="No">✕</span></td>
+            <td><span class="cmp-icon cmp-yes" aria-label="Yes">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">You own 100% of the code</th>
+            <td class="compare-highlight"><span class="cmp-icon cmp-yes" aria-label="Yes">✓</span></td>
+            <td><span class="cmp-icon cmp-mid" aria-label="Partial">–</span></td>
+            <td><span class="cmp-icon cmp-no" aria-label="No">✕</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Domain, DNS &amp; email wired properly</th>
+            <td class="compare-highlight"><span class="cmp-icon cmp-yes" aria-label="Yes">✓</span></td>
+            <td><span class="cmp-icon cmp-no" aria-label="No">✕</span></td>
+            <td><span class="cmp-icon cmp-no" aria-label="No">✕</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Low overhead, no bloated retainers</th>
+            <td class="compare-highlight"><span class="cmp-icon cmp-yes" aria-label="Yes">✓</span></td>
+            <td><span class="cmp-icon cmp-no" aria-label="No">✕</span></td>
+            <td><span class="cmp-icon cmp-mid" aria-label="Partial">–</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="container-light">
+  <div class="inner">
+    <span class="eyebrow">// Pricing</span>
+    <h2 class="section-title">Transparent pricing.<br><span class="pricing-muted">No surprises.</span></h2>
+
+    <div class="pricing-grid">
+      <div class="pricing-card pricing-card--dark">
+        <div>
+          <h3>Hand-Coded Site + Monthly Care</h3>
+          <p class="pricing-desc">Everything sorted properly from day one—fast build, domain, hosting, and ongoing maintenance without WordPress headaches.</p>
+          <div class="pricing-amount-row">
+            <span class="pricing-price">£50</span>
+            <span class="pricing-term">setup + monthly plan</span>
+          </div>
+          <ul class="pricing-list">
+            <li><span class="pricing-check">✓</span><span>Bespoke hand-coded HTML &amp; CSS build</span></li>
+            <li><span class="pricing-check">✓</span><span>Domain, DNS, SSL &amp; business email setup</span></li>
+            <li><span class="pricing-check">✓</span><span>Local SEO &amp; Google Business Profile alignment</span></li>
+            <li><span class="pricing-check">✓</span><span>Hosting, security checks &amp; practical updates</span></li>
+            <li><span class="pricing-check">✓</span><span>Zero plugins to update or break</span></li>
+          </ul>
+        </div>
+        <div class="pricing-footer-row">
+          <a href="#contact-form" class="pricing-cta pricing-cta--accent">Start a Conversation</a>
+        </div>
+      </div>
+
+      <div class="pricing-card pricing-card--light">
+        <div>
+          <h3>Technical Setup &amp; Launch</h3>
+          <p class="pricing-desc">Already have a site, or built one with AI? We handle the behind-the-scenes wiring to get it properly online.</p>
+          <div class="pricing-amount-row">
+            <span class="pricing-price">Fixed quote</span>
+            <span class="pricing-term">one-time setup</span>
+          </div>
+          <ul class="pricing-list">
+            <li><span class="pricing-check">✓</span><span>Domain &amp; DNS configuration</span></li>
+            <li><span class="pricing-check">✓</span><span>Hosting &amp; SSL setup</span></li>
+            <li><span class="pricing-check">✓</span><span>Business email records</span></li>
+            <li><span class="pricing-check">✓</span><span>Search Console &amp; sitemap submission</span></li>
+            <li><span class="pricing-check">✓</span><span>Speed &amp; code sanity check</span></li>
+          </ul>
+        </div>
+        <div class="pricing-footer-row">
+          <a href="#contact-form" class="pricing-cta pricing-cta--dark">Get a Quote</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pricing-trust-grid">
+      <div class="pricing-trust-box">
+        <h3 class="pricing-trust-title"><span class="pricing-check">✓</span><span>You own everything</span></h3>
+        <p>No lock-ins. Your domain, code, and content stay yours.</p>
+      </div>
+      <div class="pricing-trust-box">
+        <h3 class="pricing-trust-title"><span class="pricing-check">✓</span><span>No surprise bills</span></h3>
+        <p>Third-party domain or hosting costs are explained upfront before anything starts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rescue" class="container-dark noise-bg">
+  <div class="inner">
+    <span class="eyebrow">AI &amp; DIY Rescue</span>
+    <h2 class="section-title">Built it with AI. Now stuck?</h2>
+    <p class="section-sub">AI and DIY tools are great for getting a draft off the ground—right up until DNS breaks, forms stop sending, mobile layouts collapse, or Google won't index a single page. We step in and sort the messy bits.</p>
+    <div class="rescue-card">
+      <span class="rescue-kicker">One-Off Repair &amp; Launch</span>
+      <p class="rescue-display">From £50</p>
+      <p class="rescue-copy">Broken layouts, missing SEO foundations, DNS &amp; email tangles, and slow builds—cleaned up and wired properly without forcing a full rebuild.</p>
+      <a href="#contact-form" class="rescue-cta">Get My Site Sorted</a>
+      <span class="rescue-note">No upsell—if it's cheaper to rebuild, I'll tell you.</span>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="container-dark noise-bg">
+  <div class="inner">
+    <span class="eyebrow">// FAQ</span>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <p class="section-sub">Straight answers about hand-coded builds, launch setup, and local search.</p>
+    <details class="faq-item" open><summary>What does Dhoop actually focus on?</summary><div class="faq-answer">Fast, hand-coded websites and technical launch setup—domains, DNS, hosting, email, SSL, and search foundations—with optional automation where it genuinely reduces admin.</div></details>
+    <details class="faq-item"><summary>Can you help if I already have a website?</summary><div class="faq-answer">Yes. We can audit an existing site, fix technical issues, improve speed and search foundations, or migrate it to cleaner hosting without forcing a full rebuild.</div></details>
+    <details class="faq-item"><summary>Can you put an AI-built website online?</summary><div class="faq-answer">Yes. We can handle domain and DNS records, hosting, SSL, business email setup, Search Console verification, and code checks before launch.</div></details>
+    <details class="faq-item"><summary>Can you set up my domain and business email?</summary><div class="faq-answer">Yes. We configure DNS records, connect hosting, and set up business email records, explaining any third-party provider costs upfront.</div></details>
+    <details class="faq-item"><summary>Will you get my website showing on Google?</summary><div class="faq-answer">We put the technical foundations in place—Search Console verification, sitemaps, titles, headings, schema, and indexing checks. Google controls rankings, so no one can guarantee a specific position.</div></details>
+    <details class="faq-item"><summary>How do you handle local SEO?</summary><div class="faq-answer">Consistent business details, structured data, clear service pages, and Google Business Profile alignment across Bournemouth, Christchurch, and Poole.</div></details>
+    <details class="faq-item"><summary>Do you offer ongoing support?</summary><div class="faq-answer">Yes. Hosting oversight, security/SSL checks, and practical content updates are available without locking you into bloated agency retainers.</div></details>
+    <details class="faq-item"><summary>Where are you based?</summary><div class="faq-answer">Dhoop is based in Bournemouth and works locally across Bournemouth, Christchurch and Poole as well as remotely across the UK.</div></details>
+  </div>
+</section>
+
+<section id="contact-form">
+  <div class="form-layout">
+    <div class="form-info">
+      <span class="eyebrow" style="color:#007A4D!important">// No Obligation</span>
+      <h2>Tell us what you need</h2>
+      <div class="shortcut-hint">Press <span class="shortcut-key">/</span> on your keyboard to jump straight to the form</div>
+      <p>Tell us a little about what you're trying to achieve. We'll come back with an honest assessment—no jargon, no sales pressure, just a clear conversation about what makes sense for your business.</p>
+      <div class="contact-details"><div class="contact-detail"><span class="contact-detail-label">EMAIL</span><a href="mailto:hello@madebydhoop.co.uk" class="contact-detail-value">hello@madebydhoop.co.uk</a></div></div>
+    </div>
+    <div>
+      <form id="contactForm" action="https://formspree.io/f/maqvpgka" method="POST" class="form-wrap">
+        <div class="form-group"><label for="name">YOUR NAME</label><input type="text" id="name" name="name" placeholder="Jane Smith" required autocomplete="name"></div>
+        <div class="form-group"><label for="email">EMAIL ADDRESS</label><input type="email" id="email" name="email" placeholder="jane@yourbusiness.co.uk" required autocomplete="email"></div>
+        <div class="form-group"><label for="service">WHAT CAN WE HELP WITH?</label><div class="select-wrap"><select id="service" name="service" required><option value="" disabled selected>Select what you need...</option><option value="web-design">Web Design &amp; Development</option><option value="technical-setup">Website Launch &amp; Technical Setup</option><option value="seo-visibility">Search &amp; Local Visibility</option><option value="website-support">Hosting &amp; Ongoing Support</option><option value="ai-automation">Workflow Add-Ons (Optional)</option><option value="other">Something Else</option></select></div></div>
+        <div class="form-group"><label for="message">TELL US A BIT MORE</label><textarea id="message" name="message" placeholder="What's the project? What's not working? What are you trying to achieve?" required></textarea></div>
+        <input type="text" name="_gotcha" style="display:none">
+        <div class="form-submit"><button type="submit" class="btn-submit" id="submitBtn">Send Message</button><p class="form-note">We'll come back to you within one working day.</p></div>
+        <div class="form-status" id="formStatus"></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top-row">
+      <div class="footer-brand-col"><a href="index.html" class="logo">Dhoop<span class="dot"></span></a><p class="footer-tagline">Hand-coded websites and technical launch setup for UK businesses—built for speed, clarity, and low overhead.</p></div>
+      <div class="footer-social-col"><ul class="footer-social-links"><li><a href="https://www.instagram.com/madebydhoop/?hl=en" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="https://www.linkedin.com/company/dhoop-agency" target="_blank" rel="noopener">LinkedIn ↗</a></li></ul></div>
+    </div>
+    <div class="footer-bottom-row"><div class="footer-bottom-info"><span id="footerClock">--:--:--</span><span>BOURNEMOUTH, UK</span></div><div class="footer-bottom-right"><span>© 2027 DHOOP LTD. ALL RIGHTS RESERVED.</span><a href="#">Top ↑</a></div></div>
+  </div>
+</footer>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const navToggle=document.getElementById('navToggle');
+  const mobileMenu=document.getElementById('mobileMenu');
+  const mobileLinks=document.querySelectorAll('.mobile-link');
+  function closeMenu(){if(navToggle&&mobileMenu){navToggle.classList.remove('active');mobileMenu.classList.remove('active');navToggle.setAttribute('aria-expanded','false');document.body.style.overflow='';}}
+  if(navToggle&&mobileMenu){navToggle.addEventListener('click',()=>{const active=mobileMenu.classList.toggle('active');navToggle.classList.toggle('active',active);navToggle.setAttribute('aria-expanded',String(active));document.body.style.overflow=active?'hidden':'';});}
+  mobileLinks.forEach(link=>link.addEventListener('click',closeMenu));
+  let cachedTemp='--°C';
+  async function fetchBournemouthTemp(){try{const res=await fetch('https://api.open-meteo.com/v1/forecast?latitude=50.72&longitude=-1.88&current=temperature_2m');const data=await res.json();if(data&&data.current&&typeof data.current.temperature_2m==='number')cachedTemp=Math.round(data.current.temperature_2m)+'°C';}catch(e){}}
+  fetchBournemouthTemp();setInterval(fetchBournemouthTemp,600000);
+  function updateClock(){const now=new Date();const timeStr=now.toLocaleTimeString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',second:'2-digit'});const sticky=document.getElementById('stickyClock');const footerClock=document.getElementById('footerClock');if(sticky)sticky.textContent=`BOURNEMOUTH · ${cachedTemp} · ${timeStr} UK`;if(footerClock)footerClock.textContent=`${cachedTemp} · ${timeStr}`;}
+  updateClock();setInterval(updateClock,1000);
+  const stickyClock=document.getElementById('stickyClock');
+  function updateTickerVisibility(){const scrollPosition=window.innerHeight+window.scrollY;const threshold=document.documentElement.scrollHeight-300;if(stickyClock)stickyClock.classList.toggle('hidden',scrollPosition>=threshold);}
+  window.addEventListener('scroll',updateTickerVisibility,{passive:true});updateTickerVisibility();
+  document.querySelectorAll('.magnetic-btn').forEach(btn=>{btn.addEventListener('mousemove',e=>{const rect=btn.getBoundingClientRect();const x=e.clientX-rect.left-rect.width/2;const y=e.clientY-rect.top-rect.height/2;btn.style.transform=`translate(${x*.25}px,${y*.25}px)`;});btn.addEventListener('mouseleave',()=>{btn.style.transform='translate(0px,0px)';});});
+  window.addEventListener('keydown',e=>{const target=document.activeElement;if(e.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(target.tagName)){e.preventDefault();const nameInput=document.getElementById('name');if(nameInput){nameInput.scrollIntoView({behavior:'smooth',block:'center'});nameInput.focus();}}});
+  const form=document.getElementById('contactForm');const btn=document.getElementById('submitBtn');const status=document.getElementById('formStatus');
+  if(form&&btn&&status){form.addEventListener('submit',async e=>{e.preventDefault();btn.disabled=true;btn.textContent='Sending...';status.className='form-status';try{const res=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}});if(res.ok){status.className='form-status success';status.textContent="Thanks — we've received your message and will be in touch within one working day.";form.reset();}else throw new Error('Send failed');}catch(error){status.className='form-status error';status.textContent='Something went wrong. Please try emailing us directly at hello@madebydhoop.co.uk';}btn.disabled=false;btn.textContent='Send Message';});}
+});
+</script>
+</body>
+</html>
